@@ -160,7 +160,7 @@ export const getExpenseById = async (req, res, next) => {
         },
       });
     } catch (err) {
-      console.error(err);
+      console.error("Get expense by ID error:", err);
       next(err);
     }
 }

@@ -1,7 +1,7 @@
 import express from 'express'
 import { updateUsername, updatePassword, deleteUser } from '../controllers/users.controller.js'
 import { authenticate } from '../middleware/auth.js';
-import { deleteValidator } from '../middleware/validators/usersValidator.js';
+import { deleteValidator } from '../middleware/validators/user.validator.js';
 import { validate } from '../middleware/validate.js';
 import { deleteUserLimiter } from '../middleware/rateLimiter.js';
 

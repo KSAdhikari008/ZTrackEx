@@ -90,13 +90,14 @@ function Home() {
                 ? <span role="alert">{dashboardError.monthlyTotal}</span>
                 : `₹ ${monthlyTotal ?? "0.00"}`}
           </div> 
-          <div className="vs-lastMonth text-amber-700 "> 12% vs last month</div>
+          <div className="vs-lastMonth text-amber-700 "> +12% from last month</div>
         </div>
         
         <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center gap-1 rounded-md ">
           <p>Budget left</p>
           <div className="amount">$651.70</div>
         </div>
+        
         <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
           <p>Top category</p>
           <div className="">Food</div>
