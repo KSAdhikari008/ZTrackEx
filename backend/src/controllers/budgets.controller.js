@@ -5,10 +5,10 @@ export const getMonthlyBudget  = async (req, res, next) => {
    
     try {
         
-        const budget = await Budget.findOne({user: req.user.id}).select("limit category user _id").lean();
+        const budget = await Budget.findOne({user: req.user.id, category: null}).select("limit category user _id").lean();
 
         if(!budget){
-            res.status(404).json({
+            return res.status(404).json({
                 message: "Budget not found",
                 data: { budget: null }
             })
@@ -31,28 +31,28 @@ export  const setMonthlyBudget = async (req, res, next) => {
         const userId = req.user.id;
         const { budget: monthlyBudget } = matchedData(req);
 
-        const budget = await Budget.create({
+        const result = await Budget.create({
             limit: monthlyBudget,
             user: userId
         })
 
-        if(!budget) {
+        if(!result) {
             return res.status(400).json({
                 message: "Failed to create budget",
                 data: { budget: null }
             })
         }
 
-        const result = {
-            limit: budget.limit,
-            category: budget.category,
-            user: budget.user,
-            _id: budget._id,
+        const budget = {
+            limit: result.limit,
+            category: result.category,
+            user: result.user,
+            _id: result._id,
         }
 
         res.status(201).json({
             message: "Budget created successfully",
-            data: { Budget: result }
+            data: { budget }
         })
 
     } catch (error){
@@ -65,7 +65,7 @@ export const deleteMonthlyBudget = async (req, res, next) => {
 
     try {
         
-        const result = await Budget.deleteOne({user: req.user.id}); 
+        const result = await Budget.deleteOne({user: req.user.id, category: null}); 
         // returns an object with the number of documents deleted, e.g., { acknowledged: true, deletedCount: 1 }
 
         if(result.deletedCount === 0){
@@ -92,22 +92,20 @@ export const updateMonthlyBudget = async (req, res, next) => {
     try{
         const {budget} = matchedData(req);
 
-        const budgetExists = await Budget.findOne({user: req.user.id});
+        const updatedBudget = await Budget.findOneAndUpdate(
+            {user: req.user.id, category: null},
+            {limit: budget},
+            {new: true, runValidators: true} // returns the updated document and runs schema validations
+        ).select("limit category user _id");
 
-        if(!budgetExists){
+        if(!updatedBudget){
             return res.status(404).json({
                 message: "Budget not found",
                 data: { budget: null }
             })
         }
 
-        const updatedBudget = await Budget.findOneAndUpdate(
-            {user: req.user.id},
-            {limit: budget},
-            {new: true, runValidators: true} // returns the updated document and runs schema validations
-        ).select("limit category user _id");
-
-        res.status(201).json({
+        res.status(200).json({
             message: "updated budget",
             data: {budget: updatedBudget}
         })
