@@ -36,13 +36,6 @@ export  const setMonthlyBudget = async (req, res, next) => {
             user: userId
         })
 
-        if(!result) {
-            return res.status(400).json({
-                message: "Failed to create budget",
-                data: { budget: null }
-            })
-        }
-
         const budget = {
             limit: result.limit,
             category: result.category,
@@ -56,6 +49,13 @@ export  const setMonthlyBudget = async (req, res, next) => {
         })
 
     } catch (error){
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "A monthly budget already exists",
+                data: { budget: null }
+            })
+        }
+
         console.error("Set monthly budget error:", error);
         next(error);
     }
