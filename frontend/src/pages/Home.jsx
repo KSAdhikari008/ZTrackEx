@@ -34,9 +34,17 @@ function getMonthlyTotalErrorMessage(error) {
   return "The request failed. Please try again.";
 }
 
+function budgetStatus(monthBudget, monthlyTotal){
+  const status = monthBudget - monthlyTotal;
+  if(status === 0) return <span className=" text-yellow-500">₹ 0.00</span>;
+  if(status < 0) return <span className=" text-red-700">- ₹{Math.abs(status).toFixed(2)}</span>;
+  return <span className=" text-green-500">₹ {status.toFixed(2)}</span>;
+}
+
 function Home() {
 
   const [monthlyTotal, setMonthlyTotal] = useState(null);
+  const [monthlyBudget, setMonthlyBudget] = useState(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardErrors] = useState({});
 
@@ -46,16 +54,22 @@ function Home() {
 
   async function loadDashboard() {
     try {
-      const [monthTotal] = await Promise.allSettled([
+      const [monthTotal, monthBudget] = await Promise.allSettled([
         api.get("/expenses/monthlyTotal"),
+        api.get("/budgets/")
       ]);
       
       if (!cancelled) {
+
         if(monthTotal.status === "fulfilled"){          
           setMonthlyTotal(monthTotal.value.data.data.totalExpenses);
         }else{
           console.log(monthTotal);
           setDashboardErrors(prev => ({...prev, monthlyTotal: getMonthlyTotalErrorMessage(monthTotal.reason)}));
+        }
+
+        if(monthBudget.status === "fulfilled"){
+          setMonthlyBudget(monthBudget.value.data.data.budget.limit)
         }
       }
     } catch (error) {
@@ -95,7 +109,13 @@ function Home() {
         
         <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center gap-1 rounded-md ">
           <p>Budget left</p>
-          <div className="amount">$651.70</div>
+          <div className="amount">
+            {
+            loading 
+              ? "loading..."
+              :  monthlyBudget 
+                ? budgetStatus(monthlyBudget, monthlyTotal) 
+                : "-/-"}</div>
         </div>
         
         <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">

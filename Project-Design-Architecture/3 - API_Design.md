@@ -143,9 +143,13 @@ Native JavaScript Date methods are currently used for date calculations. For mor
 
 ## Budget - /api/budgets
 
-GET /                    - total monthly budget  
+GET /                    - total monthly budget
+POST /                   - set monthly budget  
 PATCH /:id               - Edit budget
 DELETE /:id              - delete budget
+
+To-do:
+
 GET /category            - monthly budget of all categories.Also check that total of category budget shouldn't excced total monthly budget.
 POST /                   - Create budget for a category
 
