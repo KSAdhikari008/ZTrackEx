@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import api from "../services/api";
 
-function getMonthlyTotalErrorMessage(error) {
+function getDashboardErrorMessage(error) {
   if (!axios.isAxiosError(error)) {
     return "An unexpected error occurred. Please try again.";
   }
@@ -17,19 +17,14 @@ function getMonthlyTotalErrorMessage(error) {
       : "The request could not be sent. Please try again.";
   }
 
-  const { status, data } = error.response;
+  const { status } = error.response;
 
   if (status === 401) return "Your session has expired. Please sign in again.";
   if (status === 403) return "You don't have permission to view this information.";
-  if (status === 404) return "The monthly spending service could not be found.";
+  if (status === 404) return "Couldn't fetch the requested information.";
   if (status === 408 || status === 504) return "The request timed out. Please try again.";
   if (status === 429) return "Too many requests. Please wait a moment and try again.";
   if (status >= 500) return "The server encountered a problem. Please try again later.";
-
-  if (typeof data?.message === "string" && data.message.trim()) {
-    console.log(data.message);
-    return data.message;
-  }
 
   return "The request failed. Please try again.";
 }
@@ -56,7 +51,7 @@ function Home() {
     try {
       const [monthTotal, monthBudget] = await Promise.allSettled([
         api.get("/expenses/monthlyTotal"),
-        api.get("/budgets/")
+        api.get("/budget/")
       ]);
       
       if (!cancelled) {
@@ -64,17 +59,19 @@ function Home() {
         if(monthTotal.status === "fulfilled"){          
           setMonthlyTotal(monthTotal.value.data.data.totalExpenses);
         }else{
-          console.log(monthTotal);
-          setDashboardErrors(prev => ({...prev, monthlyTotal: getMonthlyTotalErrorMessage(monthTotal.reason)}));
+          setDashboardErrors(prev => ({...prev, monthlyTotal: getDashboardErrorMessage(monthTotal.reason)}));
         }
 
         if(monthBudget.status === "fulfilled"){
           setMonthlyBudget(monthBudget.value.data.data.budget.limit)
+        }else{
+          setDashboardErrors(prev => ({...prev, monthlyBudget: getDashboardErrorMessage(monthBudget.reason)}));
         }
       }
     } catch (error) {
       if (!cancelled){
-        setDashboardErrors(prev => ({...prev, general: error.message + " Unable to load the dashboard. Please try again."}));
+        console.error("Unexpected dashboard loading error:", error);
+        setDashboardErrors(prev => ({...prev, general: "Unable to load the dashboard. Please try again."}));
       } 
     } finally {
       if (!cancelled) setLoading(false);
@@ -101,6 +98,8 @@ function Home() {
             {loading
               ? "Loading..."
               : dashboardError?.monthlyTotal
+
+              //NOTE show '-/-' if 404 budget doesn't exist, check getDashboardErrmsg fnc.
                 ? <span role="alert">{dashboardError.monthlyTotal}</span>
                 : `₹ ${monthlyTotal ?? "0.00"}`}
           </div> 
@@ -113,9 +112,11 @@ function Home() {
             {
             loading 
               ? "loading..."
-              :  monthlyBudget 
-                ? budgetStatus(monthlyBudget, monthlyTotal) 
-                : "-/-"}</div>
+              : dashboardError?.monthlyBudget
+                ? <span role="alert">{dashboardError.monthlyBudget}</span>
+                : monthlyBudget 
+                  ? budgetStatus(monthlyBudget, monthlyTotal) 
+                  : "-/-"}</div>
         </div>
         
         <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
