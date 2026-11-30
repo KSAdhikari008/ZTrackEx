@@ -51,7 +51,7 @@ function Home() {
     try {
       const [monthTotal, monthBudget] = await Promise.allSettled([
         api.get("/expenses/monthlyTotal"),
-        api.get("/budget/")
+        api.get("/budgets/")
       ]);
       
       if (!cancelled) {
@@ -98,8 +98,6 @@ function Home() {
             {loading
               ? "Loading..."
               : dashboardError?.monthlyTotal
-
-              //NOTE show '-/-' if 404 budget doesn't exist, check getDashboardErrmsg fnc.
                 ? <span role="alert">{dashboardError.monthlyTotal}</span>
                 : `₹ ${monthlyTotal ?? "0.00"}`}
           </div> 
@@ -113,10 +111,18 @@ function Home() {
             loading 
               ? "loading..."
               : dashboardError?.monthlyBudget
-                ? <span role="alert">{dashboardError.monthlyBudget}</span>
-                : monthlyBudget 
-                  ? budgetStatus(monthlyBudget, monthlyTotal) 
-                  : "-/-"}</div>
+                ? <span role="alert">{
+                    dashboardError.monthlyBudget === "Couldn't fetch the requested information." 
+                    ? <span>Budget not set. &nbsp; 
+                        <button className="text-amber-200 hover:cursor-pointer  bg-amber-700 rounded-md px-2" onClick={() => console.log('button')}>
+                          Add budget
+                        </button>
+                      </span>
+                    : dashboardError.monthlyBudget
+                    }</span>
+                : monthlyBudget && budgetStatus(monthlyBudget, monthlyTotal) 
+            }
+            </div>
         </div>
         
         <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
