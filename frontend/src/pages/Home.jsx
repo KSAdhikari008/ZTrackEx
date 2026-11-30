@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Navbar from "../component/Navbar";
 import './Home.css';
 import axios from "axios";
@@ -31,9 +31,9 @@ function getDashboardErrorMessage(error) {
 
 function budgetStatus(monthBudget, monthlyTotal){
   const status = monthBudget - monthlyTotal;
-  if(status === 0) return <span className=" text-yellow-500">₹ 0.00</span>;
-  if(status < 0) return <span className=" text-red-700">- ₹{Math.abs(status).toFixed(2)}</span>;
-  return <span className=" text-green-500">₹ {status.toFixed(2)}</span>;
+  if(status === 0) return <span className=" text-yellow-500 hover:underline">₹ 0.00</span>;
+  if(status < 0) return <span className=" text-red-700 hover:underline ">- ₹{Math.abs(status).toFixed(2)}</span>;
+  return <span className=" text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
 }
 
 function Home() {
@@ -42,6 +42,8 @@ function Home() {
   const [monthlyBudget, setMonthlyBudget] = useState(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardErrors] = useState({});
+
+  const navigate = useNavigate();
 
   //NOTE complete success and failed req hanlding and loadin&err state for all the other dashboard data.
   useEffect(() => {
@@ -114,13 +116,16 @@ function Home() {
                 ? <span role="alert">{
                     dashboardError.monthlyBudget === "Couldn't fetch the requested information." 
                     ? <span>Budget not set. &nbsp; 
-                        <button className="text-amber-200 hover:cursor-pointer  bg-amber-700 rounded-md px-2" onClick={() => console.log('button')}>
+                        <button className="text-amber-200 hover:cursor-pointer  bg-amber-700 rounded-md px-2" onClick={() => navigate("/budgets")}>
                           Add budget
                         </button>
                       </span>
                     : dashboardError.monthlyBudget
                     }</span>
-                : monthlyBudget && budgetStatus(monthlyBudget, monthlyTotal) 
+                : monthlyBudget && 
+                  <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
+                    {budgetStatus(monthlyBudget, monthlyTotal)}
+                  </button>
             }
             </div>
         </div>

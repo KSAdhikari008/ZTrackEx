@@ -6,6 +6,7 @@ import ProtectedRoute from './utils/ProtectedRoute';
 import Expenses from './pages/Expenses';
 import ServerError from './pages/ServerError';
 import NotFound from './pages/NotFound';
+import Budgets from './pages/Budgets';
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
             <Route element={<ProtectedRoute/>}>
                 <Route path="/" element={<Home/>} />
                 <Route path="/expenses" element={<Expenses/>} />
+                <Route path="/budgets" element={<Budgets/>} />
             </Route>
             <Route path='/serverError' element={<ServerError/>} />
             <Route path='*' element={<NotFound/>}/>
