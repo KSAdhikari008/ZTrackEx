@@ -13,7 +13,7 @@ router.patch("/",authenticate, BudgetValidator, validate, updateMonthlyBudget);
 
 router.get("/category",authenticate , CategoryValidator, validate, getCategoryBudget);
 router.post("/category",authenticate , CategoryValidator, BudgetValidator, validate, setCategoryBudget);
-router.delete("/category",authenticate, CategoryValidator,  deleteCategoryBudget);
+router.delete("/category",authenticate, CategoryValidator, validate,  deleteCategoryBudget);
 router.patch("/category",authenticate, CategoryValidator,BudgetValidator, validate, updateCategoryBudget);
 
 

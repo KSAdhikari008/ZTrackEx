@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import { category } from "../../constants/category.js";
 
 
 export const BudgetValidator = [
@@ -10,6 +11,7 @@ export const BudgetValidator = [
 
 export const CategoryValidator = [
     body('category')
+        .isString().withMessage('Category must be a string').bail()
         .notEmpty().withMessage('Category is required').bail()
-        .isIn(["Food", "Transport", "Bills", "Entertainment", "Shopping", "Health", "Education", "Others"]).withMessage('Invalid category').bail()
+        .isIn(category).withMessage('Invalid category').bail()
 ]
