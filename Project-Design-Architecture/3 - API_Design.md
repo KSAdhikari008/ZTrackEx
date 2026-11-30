@@ -151,7 +151,9 @@ DELETE /:id              - delete budget
 To-do:
 
 GET /category            - monthly budget of all categories.Also check that total of category budget shouldn't excced total monthly budget.
-POST /                   - Create budget for a category
+POST /category           - Create budget for a category
+DELETE /category         - delete budget for a category
+PATCH /category          - Edit budget for a category
 
 ## Dashboard - /api/dashboards
 
