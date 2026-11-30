@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+    --color-trackex-theme: #f8a50b;
+}
+
+@layer components{
+    .theme-hover{
+        @apply hover:text-trackex-theme hover:cursor-pointer;
+    }
+}

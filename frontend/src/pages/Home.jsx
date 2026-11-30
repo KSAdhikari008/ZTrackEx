@@ -103,7 +103,7 @@ function Home() {
                 ? <span role="alert">{dashboardError.monthlyTotal}</span>
                 : `₹ ${monthlyTotal ?? "0.00"}`}
           </div> 
-          <div className="vs-lastMonth text-amber-700 "> +12% from last month</div>
+          <div className="vs-lastMonth text-amber-600 "> +12% from last month</div>
         </div>
         
         <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center gap-1 rounded-md ">
@@ -115,11 +115,10 @@ function Home() {
               : dashboardError?.monthlyBudget
                 ? <span role="alert">{
                     dashboardError.monthlyBudget === "Couldn't fetch the requested information." 
-                    ? <span>Budget not set. &nbsp; 
-                        <button className="text-amber-200 hover:cursor-pointer  bg-amber-700 rounded-md px-2" onClick={() => navigate("/budgets")}>
-                          Add budget
+                    ?  
+                        <button className=" rounded-md px-2" onClick={() => navigate("/budgets")}>
+                          Budget not set.<span className="theme-hover text-trackex-theme"> Add budget</span>
                         </button>
-                      </span>
                     : dashboardError.monthlyBudget
                     }</span>
                 : monthlyBudget && 
