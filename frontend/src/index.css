@@ -2,6 +2,8 @@
 
 @theme {
     --color-trackex-theme: #f8a50b;
+    --text-dashboard: 1.2rem;
+    --text-dashboard-md: 1.4rem;
 }
 
 @layer components{
