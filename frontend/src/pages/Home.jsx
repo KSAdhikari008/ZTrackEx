@@ -5,6 +5,7 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import api from "../services/api";
+import { formatCurrency } from "../utils/conversion";
 
 function getDashboardErrorMessage(error) {
   if (!axios.isAxiosError(error)) {
@@ -95,32 +96,29 @@ function Home() {
       <main className=" flex-1 md:flex-5  ">
 
         <div className="monthly-expense bg-zinc-800 px-5 flex flex-col justify-center gap-1   rounded-md "> 
-          <p>Total spent this month</p>
+          <h1 className=" text-dashboard md:text-dashboard-md ">Total spent this month</h1>
           <div className="amount text-2xl " aria-live="polite">
             {loading
               ? "Loading..."
               : dashboardError?.monthlyTotal
                 ? <span role="alert">{dashboardError.monthlyTotal}</span>
-                : `₹ ${monthlyTotal ?? "0.00"}`}
+                : formatCurrency(monthlyTotal)}
           </div> 
-          <div className="vs-lastMonth text-amber-600 "> +12% from last month</div>
+          <div className="vs-lastMonth text-base text-amber-600 "> +12% from last month</div>
         </div>
         
-        <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center gap-1 rounded-md ">
-          <p>Budget left</p>
+        <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center  gap-1 rounded-md ">
+          <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
           <div className="amount">
             {
             loading 
               ? "loading..."
               : dashboardError?.monthlyBudget
-                ? <span role="alert">{
-                    dashboardError.monthlyBudget === "Couldn't fetch the requested information." 
-                    ?  
-                        <button className=" rounded-md px-2" onClick={() => navigate("/budgets")}>
-                          Budget not set.<span className="theme-hover text-trackex-theme"> Add budget</span>
-                        </button>
-                    : dashboardError.monthlyBudget
-                    }</span>
+                ? (dashboardError.monthlyBudget === "Couldn't fetch the requested information." )
+                    ? <span>
+                        Budget not set.{" "}<button className=" theme-hover text-trackex-theme" onClick={() => navigate("/budgets")}>Add budget</button>
+                      </span>
+                    : dashboardError.monthlyBudget 
                 : monthlyBudget && 
                   <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
                     {budgetStatus(monthlyBudget, monthlyTotal)}
@@ -130,11 +128,11 @@ function Home() {
         </div>
         
         <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
-          <p>Top category</p>
+          <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
           <div className="">Food</div>
         </div>
       <div className="category-spending  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md  ">
-          <p>Spending by category</p>
+          <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
           <div className="progress-bar">
             <span>Food</span>
             <span>Transport</span>
@@ -143,7 +141,7 @@ function Home() {
           </div>
         </div>
         <div className="recent-expenses  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
-          <p>Recent transactions</p>
+          <h1 className=" text-dashboard md:text-dashboard-md">Recent transactions</h1>
           <div className="t1">Whole foods -$54.20</div>
           <div className="t2">Uber -$25.00</div>
           <div className="t3">Starbucks -$10.50</div>
