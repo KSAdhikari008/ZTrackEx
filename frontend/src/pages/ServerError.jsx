@@ -1,9 +1,28 @@
-import { Link, useLocation } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FaArrowLeft } from "react-icons/fa";
+import { useState } from "react";
+import { useAuth } from "../hooks/authHook";
 
 function ServerError() {
-  const location = useLocation();
-  const isRateLimited = location.state?.reason === "rate-limited";
+  const { user, checkAuth } = useAuth();
+  const navigate = useNavigate();
+  const [retrying, setRetrying] = useState(false);
+  const isRateLimited = user.status === "rate limited";
+
+  async function handleRetry() {
+    
+    setRetrying(true);
+    try {
+      const status = await checkAuth();
+      if (status === "authenticated") {
+        navigate("/", { replace: true });
+      } else if (status === "unauthenticated") {
+        navigate("/login", { replace: true });
+      }
+    } finally {
+      setRetrying(false);
+    }
+  }
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-black px-4 text-white">
@@ -26,12 +45,17 @@ function ServerError() {
             : "The server couldn't complete your request. Please try again later."}
         </p>
 
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-400 transition-colors hover:text-amber-300"
+        <button
+          type="button"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-400 transition-colors hover:text-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
+          onClick={handleRetry}
+          disabled={retrying}
         >
           <FaArrowLeft className="text-xs" aria-hidden="true" />
-          Back to TrackEx
+          {retrying ? "Checking..." : "Retry"}
+        </button>
+        <Link to="/login" className="mt-4 px-10 inline-flex items-center gap-2 text-sm font-medium text-amber-400 transition-colors hover:text-amber-300">
+          Login
         </Link>
       </div>
     </div>

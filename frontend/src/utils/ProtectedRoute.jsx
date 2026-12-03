@@ -18,10 +18,10 @@ function ProtectedRoute() {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
   if(user.status == "server error"){
-    return <Navigate to="/serverError" />
+    return <Navigate to="/serverError" replace />
   }
   if(user.status === "rate limited"){
-    return <Navigate to="/serverError" replace state={{ reason: "rate-limited" }} />
+    return <Navigate to="/serverError" replace />
   }
 
   return <Outlet />;
