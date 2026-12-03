@@ -75,3 +75,203 @@ A few design choices worth calling out:
 ### 8. Budget Page 
 *not decided yet*
 *opens on clicking monthly budget section*
+
+
+# Frontend Design System – Naming & Classification Reference
+
+## 1. Colors
+
+| Category | Purpose |
+|---|---|
+| Primary | Main brand and action color |
+| Secondary | Supporting brand color |
+| Accent | Highlights and visual emphasis |
+| Background | Main page background |
+| Surface | Cards, modals, panels |
+| Text Primary | Main readable text |
+| Text Secondary | Supporting text |
+| Muted | Less prominent text and elements |
+| Border | Borders and dividers |
+| Success | Successful actions and states |
+| Warning | Warnings and caution |
+| Error / Danger | Errors and destructive actions |
+| Info | Informational messages |
+
+**Color States:**
+- Default
+- Hover
+- Active / Pressed
+- Focus
+- Disabled
+- Selected
+
+## 2. Typography
+
+| Category | Purpose |
+|---|---|
+| Display | Large promotional or hero text |
+| Heading | Page and section headings |
+| Body | Normal paragraph text |
+| Label | Form labels and field names |
+| Caption | Small supporting text |
+| Muted Text | Less prominent information |
+| Placeholder | Input placeholder text |
+| Link | Clickable text |
+| Code | Code snippets and technical text |
+
+**Typography Properties:**
+- Font Family
+- Font Size
+- Font Weight
+- Line Height
+- Letter Spacing
+- Text Alignment
+- Text Decoration
+
+## 3. Spacing
+
+| Category | Purpose |
+|---|---|
+| Padding | Space inside an element |
+| Margin | Space outside an element |
+| Gap | Space between flex/grid children |
+| Section Spacing | Space between page sections |
+| Container Spacing | Space around page content |
+
+**Spacing Scale:** `xs → sm → md → lg → xl → 2xl`
+
+## 4. Borders & Radius
+
+| Category | Purpose |
+|---|---|
+| Border Width | Border thickness |
+| Border Color | Border appearance |
+| Border Style | Solid, dashed, dotted |
+| Border Radius | Rounded corners |
+| Divider | Separating sections |
+| Outline | Focus and selection outline |
+
+**Radius Scale:** `none → sm → md → lg → xl → full`
+
+## 5. Shadows & Elevation
+
+| Category | Purpose |
+|---|---|
+| Shadow XS | Very subtle depth |
+| Shadow SM | Small elevation |
+| Shadow MD | Medium elevation |
+| Shadow LG | Large elevation |
+| Shadow XL | Strong elevation |
+| Inner Shadow | Depth inside an element |
+
+## 6. Layout
+
+| Category | Purpose |
+|---|---|
+| Container | Main content wrapper |
+| Max Width | Maximum content width |
+| Grid | Grid-based layouts |
+| Flexbox | Flexible layouts |
+| Header | Top navigation area |
+| Navbar | Main navigation |
+| Sidebar | Side navigation |
+| Main Content | Primary page content |
+| Section | Content grouping |
+| Footer | Bottom section |
+| Breakpoints | Responsive screen sizes |
+
+## 7. Components
+
+### Buttons
+- Primary
+- Secondary
+- Outline
+- Ghost
+- Destructive
+- Icon Button
+
+### Form Elements
+- Input
+- Textarea
+- Select
+- Checkbox
+- Radio
+- Switch
+- Slider
+- Date Picker
+
+### Data Display
+- Card
+- Table
+- List
+- Badge
+- Avatar
+- Tooltip
+- Progress Bar
+
+### Navigation
+- Navbar
+- Sidebar
+- Breadcrumbs
+- Tabs
+- Pagination
+- Menu
+
+### Feedback & Overlays
+- Modal
+- Dialog
+- Toast
+- Alert
+- Snackbar
+- Drawer
+- Popover
+- Dropdown
+
+## 8. Icons & Images
+
+| Category | Purpose |
+|---|---|
+| Icon Size | Small, medium, large |
+| Icon Color | Primary, secondary, muted |
+| Icon Style | Filled, outlined, duotone |
+| Image | Content images |
+| Avatar | User profile images |
+| Logo | Brand identity |
+| Illustration | Decorative or explanatory visuals |
+| Placeholder | Fallback image or content |
+
+## 9. Interactive States
+
+| State | Meaning |
+|---|---|
+| Default | Normal appearance |
+| Hover | Mouse hovering over element |
+| Focus | Element receiving keyboard focus |
+| Active | Element currently being pressed |
+| Selected | Element currently selected |
+| Disabled | Element unavailable |
+| Loading | Action in progress |
+| Error | Something went wrong |
+| Success | Action completed successfully |
+
+## 10. Animation & Transitions
+
+| Category | Purpose |
+|---|---|
+| Duration | Animation speed |
+| Easing | Animation movement curve |
+| Transition | Smooth property changes |
+| Hover Animation | Hover interactions |
+| Entrance Animation | Elements appearing |
+| Exit Animation | Elements disappearing |
+| Loading Animation | Spinners and skeletons |
+
+---
+
+## Design System Hierarchy
+
+**Design Tokens:** Colors, typography, spacing, borders, radius, shadows, etc.
+
+**Components:** Buttons, cards, inputs, navbar, sidebar, modals, tables, etc.
+
+Components use design tokens to maintain a consistent appearance throughout the application.

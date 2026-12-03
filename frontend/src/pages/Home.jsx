@@ -91,11 +91,11 @@ function Home() {
   }, []);
 
   return (
-    <div className=" flex flex-col gap-2 bg-black min-h-dvh p-2 text-zinc-50 md:flex-row  ">
+    <div className=" flex flex-col gap-2 bg-bg-primary min-h-dvh p-2 text-text-primary md:flex-row  ">
       <Navbar />
       <main className=" flex-1 md:flex-5  ">
 
-        <div className="monthly-expense bg-zinc-800 px-5 flex flex-col justify-center gap-1   rounded-md "> 
+        <div className="monthly-expense bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md "> 
           <h1 className=" text-dashboard md:text-dashboard-md ">Total spent this month</h1>
           <div className="amount text-2xl " aria-live="polite">
             {loading
@@ -107,7 +107,7 @@ function Home() {
           <div className="vs-lastMonth text-base text-amber-600 "> +12% from last month</div>
         </div>
         
-        <div className="budget-left  bg-zinc-800 px-5 flex flex-col justify-center  gap-1 rounded-md ">
+        <div className="budget-left bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
           <div className="amount">
             {
@@ -127,11 +127,11 @@ function Home() {
             </div>
         </div>
         
-        <div className="top-category  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
+        <div className="top-category bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
           <div className="">Food</div>
         </div>
-      <div className="category-spending  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md  ">
+      <div className="category-spending bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
           <div className="progress-bar">
             <span>Food</span>
@@ -140,7 +140,7 @@ function Home() {
             <span>Others</span>
           </div>
         </div>
-        <div className="recent-expenses  bg-zinc-800  px-5 flex flex-col justify-center gap-1   rounded-md ">
+        <div className="recent-expenses bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Recent transactions</h1>
           <div className="t1">Whole foods -$54.20</div>
           <div className="t2">Uber -$25.00</div>
