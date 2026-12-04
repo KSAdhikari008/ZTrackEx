@@ -4,7 +4,16 @@ TrackEx is a full-stack personal finance application that helps users record exp
 
 **[Live Demo](https://z-track-ex.vercel.app)** · **[GitHub Repository](https://github.com/KSAdhikari008/ZTrackEx)**
 
-> **Project status:** Actively under development. Authentication and the core expense APIs are implemented. The dashboard shows a live monthly total, but its other summary cards still use placeholder values. Budget management and the expense interface are not finished yet.
+> **Project status:** Actively under development. Authentication, expense CRUD, and monthly/category budget APIs are implemented. The dashboard shows live monthly spending and budget data, but its remaining summary cards still use placeholder values. Expense and budget interfaces are not finished yet.
+
+### Recent updates
+
+- Added a light/dark theme toggle with saved preference persistence and system-theme fallback.
+- Applied the saved theme before React loads to prevent a flash of the wrong theme.
+- Improved authentication initialization and protected-route behavior.
+- Added retry handling for server errors and rate-limit responses.
+- Added a dedicated `429` rate-limit view and a `404` not-found page.
+- Added `/budgets` and `/serverError` frontend routes.
 
 ## Screenshots
 
@@ -18,30 +27,27 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 
 ### Implemented
 
-- User registration and login (by username or email)
-- Secure logout and session validation on application load
-- Protected frontend routes
-- JWT authentication stored in an HTTP-only cookie
-- Password hashing with bcrypt
-- Expense create, read, update, and delete APIs, scoped to the authenticated user
-- Fixed expense categories
-- Paginated expense lists with daily and monthly filtering
-- Monthly spending total
-- Money stored as integer paise to avoid floating-point precision issues
-- Centralized API error handling and request validation
-- Independent rate limits on login and registration, plus global API rate limiting
+- Account registration and login using a username or email
+- Logout and automatic session validation
+- Create, view, update, and delete expenses
+- Organize expenses across fixed spending categories
+- Paginate expense lists and filter expenses by day or month
+- View the current month's spending total
+- Create, view, update, and delete monthly and category budgets through the API
 - Account deletion
+- Light/dark theme toggle with local preference persistence and system-theme fallback
+- Dedicated server-error and rate-limit pages with retry support
 
 ### In progress
 
 - The dashboard displays a live monthly total; the other summary cards use placeholder values.
-- A budget schema exists, but budget API routes and functionality are not implemented.
+- The budget API is implemented, but the budget management interface is not finished.
 - Username and password update handlers are unfinished.
 
 ### Planned
 
 - Expense list and add/edit forms
-- Monthly and category budgets (API and UI), with usage and exceeded-budget indicators
+- Budget management UI, with usage and exceeded-budget indicators
 - Dashboard aggregation APIs and live data for the remaining cards
 - Spending-by-category and spending-over-time charts
 - Recent expense activity and advanced filtering
@@ -53,7 +59,7 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 | Frontend | Backend |
 |---|---|
 | React 19 | Node.js |
-| React Router | Express 5 |
+| React Router 8 | Express 5 |
 | Tailwind CSS 4 | MongoDB |
 | Axios | Mongoose |
 | Vite | JSON Web Tokens |
@@ -64,49 +70,137 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 
 **Planned UI:** Shadcn-style reusable components and Recharts or Chart.js for dashboard visualizations.
 
-## Architecture
+## Architecture & Design
 
-TrackEx uses a client-server architecture. A React application communicates with an Express REST API, and MongoDB stores users, expenses, and future budget records.
+### System Overview
+
+TrackEx uses a client-server architecture. A React application communicates with an Express REST API over credentialed HTTP requests, and MongoDB stores users, expenses, and budgets.
+
+The three main application layers are:
+
+- **Frontend:** React 19 and Vite provide the user interface, React Router manages navigation, Context API manages authentication state, and Axios communicates with the API.
+- **Backend:** Express 5 exposes REST routes, middleware handles authentication and validation, and controllers implement application behavior.
+- **Persistence:** Mongoose defines data models and MongoDB stores users, expenses, and budgets.
+
+### Architecture Diagram
 
 ```mermaid
 flowchart LR
-    Browser["React + Vite Client"] -->|"HTTP + HTTP-only cookie"| API["Express REST API"]
-    API --> Limiter["Rate Limiting"]
-    API --> Auth["Auth Middleware"]
-    API --> Controllers["Controllers"]
-    Auth --> JWT["JWT Verification"]
-    Controllers --> Models["Mongoose Models"]
-    Models --> MongoDB[("MongoDB")]
-    API --> Errors["Centralized Error Handler"]
+    subgraph Client["Frontend"]
+        Browser["Browser"]
+        React["React 19 + Vite"]
+        Router["React Router"]
+        AuthState["AuthProvider + Context API"]
+        Protected["ProtectedRoute"]
+        Axios["Centralized Axios client"]
+        Pages["Home / Login / Register<br/>Expenses / Budgets"]
+
+        Browser --> React
+        React --> Router
+        Router --> AuthState
+        Router --> Protected
+        Router --> Pages
+        AuthState --> Axios
+        Protected --> Axios
+        Pages --> Axios
+    end
+
+    subgraph Server["Backend"]
+        Express["Express 5 REST API"]
+        Middleware["CORS + Cookie Parser<br/>Global Rate Limiter"]
+        Routes["Mounted routes<br/>/auth /expenses /budgets<br/>/users /categories /dashboards"]
+        Security["Auth middleware<br/>JWT + HTTP-only cookie"]
+        Validation["Route validators"]
+        Controllers["Auth / Expense / Budget / User controllers"]
+        Errors["Global centralized Express error handler"]
+
+        Express --> Middleware
+        Middleware --> Routes
+        Routes --> Security
+        Routes --> Validation
+        Security --> Controllers
+        Validation --> Controllers
+        Controllers --> Errors
+    end
+
+    subgraph Data["Persistence"]
+        Mongoose["Mongoose models"]
+        MongoDB[("MongoDB")]
+        Models["User / Expense / Budget"]
+
+        Mongoose --> Models
+        Models --> MongoDB
+    end
+
+    Axios -->|"HTTP with credentials"| Express
+    Controllers --> Mongoose
 ```
 
-### Backend request lifecycle
+### Request Lifecycle
 
-```text
-Client Request
-     |
-     v
-Express Router
-     |
-     v
-Request Validators
-     |
-     v
-Authentication Middleware (protected routes)
-     |
-     v
-Controller
-     |
-     v
-Mongoose Model --> MongoDB
-     |
-     v
-JSON Response
-```
+1. The React frontend sends a credentialed HTTP request through the centralized Axios client.
+2. Express receives the request, applies CORS, cookie parsing, and global rate limiting middleware, and dispatches it to the matching route.
+3. Protected routes authenticate the user by verifying the HTTP-only JWT cookie.
+4. Request validators check the request body or parameters before a controller receives the request.
+5. The controller applies application logic and reads or writes Mongoose models.
+6. Mongoose communicates with MongoDB and returns the result to the controller.
+7. The controller returns a JSON response; any error is forwarded to the global centralized Express error handler.
 
-Errors at any step are forwarded to the centralized Express error-handling middleware.
+### Frontend Architecture
 
-### Project structure
+- **React 19 and Vite:** Render the application and provide the development and build toolchain.
+- **React Router:** Handles public, protected, and error routes.
+- **AuthProvider and Context API:** Load the current session, expose authentication state, and provide a reusable session-validation function.
+- **ProtectedRoute:** Fails closed by allowing only explicitly authenticated users to access protected pages.
+- **Centralized Axios client:** Keeps API base URLs and credentialed requests consistent across services.
+- **Pages and components:** Display authentication, dashboard, expense, budget, and error states.
+
+### Backend Architecture
+
+- **Routes:** Map REST endpoints to controllers and apply authentication or validation middleware where required.
+- **Middleware:** Handles authentication, request validation, rate limiting, CORS, cookies, and global centralized errors.
+- **Controllers:** Contain route-level application logic and coordinate Mongoose operations.
+- **Models:** Define the User, Expense, and Budget schemas and their database constraints.
+- **Error handler:** Produces consistent API error responses and includes stack traces during development.
+
+### Key Design Principles
+
+- **Fail-closed authentication:** Protected content is allowed only after an explicit successful session check.
+- **User data isolation:** Expense and account operations are scoped to the authenticated user.
+- **Consistent API errors:** Client-facing errors are handled through shared backend and frontend error flows.
+- **Server-side validation:** Request inputs are validated before controllers perform business operations.
+- **Separation of concerns:** Routing, middleware, controllers, models, and error handling remain in dedicated modules.
+- **Centralized HTTP configuration:** Credentialed API requests use one shared Axios instance.
+
+### Engineering Decisions
+
+- **Defensive session validation:** Authentication is checked again through the backend instead of trusting frontend state alone.
+- **Fail-closed protected routes:** Unauthenticated, server-error, and rate-limited session states must not allow access to protected content.
+- **Integer money storage:** Amounts are stored in paise to avoid floating-point errors.
+- **UTC date boundaries:** Day and month calculations are consistent regardless of server locale.
+- **User-scoped queries:** Every expense query is restricted to its authenticated owner.
+- **HTTP-only cookies:** JWTs are kept out of JavaScript-accessible browser storage.
+- **Centralized Axios client:** Keeps API configuration and cookie credentials consistent.
+- **Shared category constants:** Backend constants are the single source of truth for expense categories.
+- **Separation of concerns:** Routes delegate business logic to controllers.
+- **Context API:** Used for authentication state because it fits the application's current scope.
+- **Theme persistence:** A saved theme is applied before React loads and stored locally with a system-theme fallback.
+
+### Authentication and Security
+
+- Login and registration have independent **IP-based rate limits**, and the global API is rate limited as well.
+- Express is configured to trust **proxy hops** when deployed behind proxy infrastructure.
+- Protected API routes verify the JWT and confirm that the user still exists.
+- Tokens are stored in an HTTP-only cookie named `TrackEx_token`, out of reach of browser JavaScript.
+- Cookies are `Secure` in production and use `SameSite=None`; local development uses `SameSite=Strict`.
+- JWTs are signed with `JWT_SECRET` and expire after seven days.
+- Passwords are hashed with bcrypt and never stored as plain text.
+- Every expense query is scoped to the authenticated user's ID.
+- CORS requires credentials and uses separate development and production origins.
+- Request validation runs before controllers.
+
+
+## Project structure
 
 ```text
 ZTrackEx/
@@ -127,7 +221,7 @@ ZTrackEx/
 |   |   |-- component/     # Shared UI components
 |   |   |-- context/       # Authentication context
 |   |   |-- hooks/         # Application hooks
-|   |   |-- pages/         # Login, register, home, and expenses pages
+|   |   |-- pages/         # Auth, dashboard, expenses, budgets, and error pages
 |   |   |-- services/      # Axios API client and auth requests
 |   |   `-- utils/         # Protected routes and shared utilities
 |   |-- tests/
@@ -161,7 +255,7 @@ ZTrackEx/
 
 ### Budget
 
-A budget schema is present to support both a monthly total and category-specific limits. Budget API routes and functionality are not implemented yet.
+A budget record supports either a monthly total or a category-specific limit. Monthly and category budget CRUD APIs are implemented; the budget management UI is not yet complete.
 
 | Field | Description |
 |---|---|
@@ -172,19 +266,6 @@ A budget schema is present to support both a monthly total and category-specific
 ### Monetary precision
 
 Expense amounts are converted from rupees to integer paise before database writes and converted back to rupees in API responses. This avoids floating-point precision issues in financial calculations.
-
-## Authentication and Security
-
-- Passwords are hashed with bcrypt and never stored as plain text.
-- JWTs are signed with `JWT_SECRET` and expire after seven days.
-- Tokens are stored in an HTTP-only cookie named `TrackEx_token`, out of reach of browser JavaScript.
-- Cookies are `Secure` in production and use `SameSite=None`; local development uses `SameSite=Strict`.
-- Protected API routes verify the JWT and confirm that the user still exists.
-- Every expense query is scoped to the authenticated user's ID.
-- Login and registration have independent IP-based rate limits, and the global API is rate limited as well.
-- Express is configured to trust proxy hops when deployed behind proxy infrastructure.
-- CORS requires credentials and uses separate development and production origins.
-- Request validation runs before controllers.
 
 ## API Documentation
 
@@ -210,6 +291,19 @@ All routes are mounted under `/api`.
 | `POST` | `/api/expenses` | Create an expense |
 | `PATCH` | `/api/expenses/:id` | Update an expense |
 | `DELETE` | `/api/expenses/:id` | Delete an expense |
+
+### Budgets
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/budgets` | Get the authenticated user's monthly budget |
+| `POST` | `/api/budgets` | Create a monthly budget |
+| `PATCH` | `/api/budgets` | Update a monthly budget |
+| `DELETE` | `/api/budgets` | Delete a monthly budget |
+| `GET` | `/api/budgets/category?category=Food` | Get a category budget |
+| `POST` | `/api/budgets/category` | Create a category budget |
+| `PATCH` | `/api/budgets/category` | Update a category budget |
+| `DELETE` | `/api/budgets/category?category=Food` | Delete a category budget |
 
 ### Example request
 
@@ -245,7 +339,7 @@ Response shape for `GET /api/expenses?page=1&limit=20` (`amount` is returned in 
 
 | Base route | Purpose | Status |
 |---|---|---|
-| `/api/budgets` | Budget management | Not implemented; schema exists |
+| `/api/budgets` | Monthly and category budget management | Implemented |
 | `/api/dashboards` | Dashboard aggregations | Not implemented |
 | `/api/categories` | Category lookup | Not implemented; categories live in backend constants |
 | `/api/users` | Account management | Account deletion implemented; username and password updates unfinished |
@@ -256,9 +350,11 @@ Response shape for `GET /api/expenses?page=1&limit=20` (`amount` is returned in 
 |---|---|---|
 | `/login` | Public | Implemented |
 | `/register` | Public | Implemented |
-| `/` | Protected | Partial: monthly total is live; other cards use placeholder values |
+| `/` | Protected | Partial: monthly spending and budget data are live; other cards use placeholder values |
 | `/expenses` | Protected | Placeholder |
+| `/budgets` | Protected | Placeholder |
 | `/serverError` | Public | Implemented |
+| `*` | Public | Implemented `404` not-found page |
 
 Protected routes verify the user's session through `/api/auth/me` before rendering.
 
@@ -357,24 +453,13 @@ Vite prints the local application URL, normally `http://localhost:5173`.
 TrackEx uses Vitest for both frontend and backend tests.
 
 - **Backend tests** cover authentication middleware, request validators, and expense controllers.
-- **Frontend tests** cover UI behavior such as navigation components.
+- **Frontend tests** cover the navbar theme, navigation components, and server/rate-limit error UI behavior.
 
 Run the tests from the `backend` or `frontend` directory:
 
 ```bash
 npm test
 ```
-
-## Engineering Decisions
-
-- **HTTP-only cookies:** JWTs are kept out of JavaScript-accessible browser storage.
-- **Integer money storage:** Amounts are stored in paise to avoid floating-point errors.
-- **User-scoped queries:** Every expense query is restricted to its authenticated owner.
-- **UTC date boundaries:** Day and month calculations are consistent regardless of server locale.
-- **Separation of concerns:** Routes delegate business logic to controllers.
-- **Context API:** Used for authentication state because it fits the application's current scope.
-- **Centralized Axios client:** Keeps API configuration and cookie credentials consistent.
-- **Shared category constants:** Backend constants are the single source of truth for expense categories.
 
 ## Roadmap
 
@@ -386,10 +471,11 @@ npm test
 - [x] Add monthly totals
 - [x] Deploy frontend and backend
 - [x] Implement account deletion
+- [x] Implement monthly and category budget APIs
+- [x] Add persisted light/dark themes and dedicated error pages
 - [ ] Build the expense list interface
 - [ ] Build add and edit expense forms
-- [ ] Implement monthly budgets
-- [ ] Implement category budgets
+- [ ] Build the monthly and category budget interface
 - [ ] Implement dashboard aggregation APIs and connect the remaining cards to live data
 - [ ] Add spending charts
 - [ ] Implement username and password updates
