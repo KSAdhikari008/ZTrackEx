@@ -10,7 +10,9 @@ function Navbar() {
  
   const {user, setUser} = useAuth(); 
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
+
+    // Avoid accessing browser APIs during SSR(server-side rendering). Not required now.
+    // if (typeof window === "undefined") return "light";
 
     let savedTheme;
     try {
