@@ -16,8 +16,8 @@ function Register() {
   // while authCheck in AuthProvider resolves.
   if(user.status === 'loading'){
     return (
-      <div className="container box-border text-white bg-black min-h-dvh w-full flex items-center justify-center">
-        <p className="animate-pulse text-zinc-400">Loading...</p>
+      <div className="container box-border text-text-primary bg-bg-primary min-h-dvh w-full flex items-center justify-center">
+        <p className="animate-pulse text-text-secondary">Loading...</p>
       </div>
     );
   }
@@ -93,31 +93,30 @@ function Register() {
 
 
   return (
-    <div className="container box-border  text-white bg-black min-h-dvh w-full flex flex-col justify-center gap-y-4 p-4 md:flex-row md:gap-10">
-      <div className="brandSection text-[#f8a50b] flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-zinc-600 rounded-lg ">
+    <div className="container box-border text-text-primary bg-bg-primary min-h-dvh w-full flex flex-col justify-center gap-y-4 p-4 md:flex-row md:gap-10">
+      <div className="brandSection text-trackex-theme flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-border-contrast dark:border-border rounded-lg ">
         <div className="brand">TrackEx</div>
         <a
           href="https://github.com/KSAdhikari008/ZTrackEx"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Repository"
-          className="text-white hover:text-amber-400 transition-colors"
+          className="text-text-primary hover:text-trackex-theme transition-colors"
         >
           <FaGithub className="md:mb-2 text-2xl md:text-3xl" />
         </a>
       </div>
-      <div className="formContainer box-border border-4 border-zinc-600 rounded-lg p-5 ">
+      <div className="formContainer box-border border-4 border-border-contrast dark:border-border rounded-lg p-5 ">
         <div className="headings ">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-100  ">
+          <h1 className="text-2xl font-semibold tracking-tight text-text-primary  ">
             Your finances, organized.
           </h1>
-          <p className="mt-1 text-md leading-tight text-zinc-400">
+          <p className="mt-1 text-md leading-tight text-text-muted">
             Track expenses and keep your spending in check.
           </p>
         </div>
-    
         <form onSubmit={handleRegistration} className="form my-5 ">
-          <label className="fullname inline-block mb-1 pl-1 text-zinc-200 " htmlFor="username">
+          <label className="fullname inline-block mb-1 pl-1 text-text-primary text-md md:text-lg " htmlFor="username"> 
             Username
           </label>
           <input
@@ -129,9 +128,9 @@ function Register() {
             required
             minLength={3}
             maxLength={20}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
+            className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
           />
-          <label className="email inline-block mb-1 pl-1 text-zinc-200 " htmlFor="email">
+          <label className="email inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="email">
             Email
           </label>
           <input
@@ -142,9 +141,9 @@ function Register() {
             autoComplete="email"
             required
             maxLength={254}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
+            className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
           />
-          <label className="pswd inline-block mb-1 pl-1 text-zinc-200 " htmlFor="password">
+          <label className="pswd inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="password">
             Password
           </label>
           <input
@@ -156,14 +155,14 @@ function Register() {
             required
             minLength={8}
             maxLength={64}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-2 "
+            className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-2 "
           />
-          <div className="pswdFormat font-light text-sm/snug text-zinc-400 mb-2 ">
+          <div className="pswdFormat font-normal text-sm/snug text-text-secondary mb-2 ">
             At least 8 characters with uppercase, lowercase, and special
             characters
           </div>
 
-          <label className="confirmPswd inline-block mb-1 pl-1 text-zinc-200 " htmlFor="confirmPassword">
+          <label className="confirmPswd inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="confirmPassword">
             Confirm Password
           </label>
           <input
@@ -175,13 +174,13 @@ function Register() {
             required
             minLength={8}
             maxLength={64}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
+            className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
           />
 
 
           {
             formErrors.length > 0 && (
-              <div className="formErrors text-[#ff4d00f3] pt-2 text-sm  ">
+              <div className="formErrors text-[#ed4700f3] dark:text-[#ff4d00f3] pt-2 text-md font-medium ">
                 {formErrors.map((err, i) => (
                   <p className=" pb-1 " key={i} >{err}</p>
                 ))}
@@ -191,15 +190,15 @@ function Register() {
 
           <button
             type="submit"
-            className=" rounded-md h-12 w-full  mt-5 mb-2 border-amber-400   bg-white text-black font-medium text-[20px] hover:cursor-pointer hover:bg-zinc-50 hover:border-2 hover:disabled:cursor-not-allowed disabled:bg-zinc-400 disabled:border-none "
+            className="rounded-md h-12 w-full mt-5 mb-2 border-2 border-trackex-theme bg-bg-secondary dark:bg-secondary text-neutral-950 font-medium text-[20px] hover:cursor-pointer hover:brightness-98 disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:text-text-muted disabled:border-none"
             disabled={loading}
           >
             { loading ? 'Creating account...' : 'Create account'}
           </button>
         </form>
-        <div className="loginOption text-center text-zinc-300 ">
+        <div className="loginOption text-center text-text-secondary ">
           Already have an account?{" "}
-          <Link to="/login" className="text-blue-400">
+          <Link to="/login" className="text-accent">
             Log in
           </Link>
           .

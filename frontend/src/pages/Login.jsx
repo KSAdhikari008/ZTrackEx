@@ -18,8 +18,8 @@ function Login() {
   // status restes to loading.
   if (user.status === "loading") {
     return (
-      <div className="container box-border text-white bg-black min-h-dvh w-full flex items-center justify-center">
-        <p className="animate-pulse text-zinc-400">Loading...</p>
+      <div className="container box-border text-text-primary bg-bg-primary min-h-dvh w-full flex items-center justify-center">
+        <p className="animate-pulse text-text-secondary">Loading...</p>
       </div>
     );
   }
@@ -90,32 +90,32 @@ function Login() {
   }
 
   return (
-    <div className="container box-border text-white bg-black min-h-dvh w-full flex flex-col justify-center gap-y-4 p-4 md:flex-row md:gap-10">
-      <div className="brandSection text-trackex-theme flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-zinc-600 rounded-lg">
+    <div className="container box-border text-text-primary bg-bg-primary min-h-dvh w-full flex flex-col justify-center gap-y-4 p-4 md:flex-row md:gap-10">
+      <div className="brandSection text-trackex-theme flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-border rounded-lg">
         <div className="brand">TrackEx</div>
         <a
           href="https://github.com/KSAdhikari008/ZTrackEx"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Repository"
-          className="text-white hover:text-amber-400 transition-colors"
+          className="text-text-primary hover:text-trackex-theme transition-colors"
         >
           <FaGithub className="md:mb-2 text-2xl md:text-3xl" />
         </a>
       </div>
-      <div className="formContainer box-border border-4 border-zinc-600 rounded-lg p-5">
+      <div className="formContainer box-border border-4 border-border  rounded-lg p-5">
         <div className="headings">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-100">
+          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
             Your finances, organized.
           </h1>
-          <p className="mt-1 text-md leading-tight text-zinc-400">
+          <p className="mt-1 text-md leading-tight text-text-muted">
             Track expenses and keep your spending in check.
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="form my-5">
           <label
-            className="identifier inline-block mb-2 pl-1 text-zinc-200"
+            className="identifier inline-block mb-2 pl-1 text-text-primary"
             htmlFor="identifier"
           >
             Username or Email
@@ -128,11 +128,11 @@ function Login() {
             autoComplete="username"
             required
             maxLength={254}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-3"
+            className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3"
           />
 
           <label
-            className="pswd inline-block mb-2 pl-1 text-zinc-200"
+            className="pswd inline-block mb-2 pl-1 text-text-primary"
             htmlFor="password"
           >
             Password
@@ -145,7 +145,7 @@ function Login() {
             autoComplete="current-password"
             required
             maxLength={128}
-            className="border-2 border-zinc-400 rounded-md h-10 w-full box-border py-5 px-3 mb-3"
+            className="border-2 border-border-contrast  text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3"
           />
 
           {formErrors.length > 0 && (
@@ -160,16 +160,16 @@ function Login() {
 
           <button
             type="submit"
-            className="rounded-md h-12 w-full mt-5 mb-2 border-amber-400 bg-white text-black font-medium text-[20px] hover:cursor-pointer hover:bg-zinc-50 disabled:cursor-not-allowed disabled:bg-zinc-400 disabled:border-none"
+            className="rounded-md h-12 w-full mt-5 mb-2 border-2 border-trackex-theme bg-bg-secondary dark:bg-secondary text-neutral-950 font-medium text-[20px] hover:cursor-pointer hover:brightness-95 disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:text-text-muted disabled:border-none"
             disabled={loading}
           >
             {loading ? "Logging in..." : "Log in"}
           </button>
         </form>
 
-        <div className="registerOption text-center text-zinc-300">
+        <div className="registerOption text-center text-text-secondary">
           Don't have an account?{" "}
-          <Link to="/register" className="text-blue-400" replace >
+          <Link to="/register" className="text-accent" replace >
             Sign up
           </Link>
           .

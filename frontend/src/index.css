@@ -11,7 +11,7 @@
   --color-accent: #2563eb;
 
   --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
+  --bg-secondary: #fbf9f9;
   --bg-card: #ffffff;
 
   --text-primary: #171717;
@@ -19,6 +19,7 @@
   --text-muted: #a3a3a3;
 
   --border-color: #e5e5e5;
+  --border-color-contrast: #7d7b7b;
 
   /* Typography */
   --font-family: "Inter", sans-serif;
@@ -41,26 +42,28 @@
 
   /* Colors */
   --color-primary: #f8a50b;
-  --color-secondary: #d4d4d4;
+  --color-secondary: #ebebeb;
   --color-accent: #60a5fa;
 
   /* Backgrounds */
-  --bg-primary: #171717;
+  --bg-primary: black;
   --bg-secondary: #262626;
   --bg-card: #202020;
 
   /* Text */
   --text-primary: #fafafa;
   --text-secondary: #d4d4d4;
-  --text-muted: #a3a3a3;
+  --text-muted: #9b9b9b;
 
   /* Borders */
-  --border-color: #404040;
+  --border-color: #52525c;
+  --border-color-contrast: #9f9d9d;
 
  }
 
 @theme inline{
     --color-trackex-theme: var(--color-primary);
+    --color-secondary: var(--color-secondary);
     --color-accent: var(--color-accent);
     --color-bg-primary: var(--bg-primary);
     --color-bg-secondary: var(--bg-secondary);
@@ -69,8 +72,12 @@
     --color-text-secondary: var(--text-secondary);
     --color-text-muted: var(--text-muted);
     --color-border: var(--border-color);
+    --color-border-contrast: var(--border-color-contrast);
     --text-dashboard: 1.2rem;
     --text-dashboard-md: 1.4rem;
+
+    /* --radius-lg: 4px; */
+
 }
 
 body {
