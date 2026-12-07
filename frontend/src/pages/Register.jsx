@@ -116,7 +116,7 @@ function Register() {
           </p>
         </div>
         <form onSubmit={handleRegistration} className="form my-5 ">
-          <label className="fullname inline-block mb-1 pl-1 text-text-primary text-md md:text-lg " htmlFor="username"> 
+          <label className="fullname inline-block mb-1 pl-1 text-text-primary text-auth md:text-auth-md " htmlFor="username"> 
             Username
           </label>
           <input
@@ -130,7 +130,7 @@ function Register() {
             maxLength={20}
             className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
           />
-          <label className="email inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="email">
+          <label className="email inline-block mb-1 pl-1 text-text-primary text-auth md:text-auth-md" htmlFor="email">
             Email
           </label>
           <input
@@ -143,7 +143,7 @@ function Register() {
             maxLength={254}
             className="border-2 border-border-contrast text-text-primary placeholder:text-text-muted rounded-md h-10 w-full box-border py-5 px-3 mb-3 "
           />
-          <label className="pswd inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="password">
+          <label className="pswd inline-block mb-1 pl-1 text-text-primary text-auth md:text-auth-md" htmlFor="password">
             Password
           </label>
           <input
@@ -162,7 +162,7 @@ function Register() {
             characters
           </div>
 
-          <label className="confirmPswd inline-block mb-1 pl-1 text-text-primary text-md md:text-lg" htmlFor="confirmPassword">
+          <label className="confirmPswd inline-block mb-1 pl-1 text-text-primary text-auth md:text-auth-md" htmlFor="confirmPassword">
             Confirm Password
           </label>
           <input
