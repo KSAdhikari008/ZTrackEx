@@ -1,8 +1,8 @@
 import { useAuth } from "../hooks/authHook";
-// import { Link } from "react-router";
 import { logout } from "../services/authService";
 import { CgMoon, CgProfile, CgSun } from "react-icons/cg";
 import { useEffect, useState } from "react";
+// import { ThemeDropdown } from "./ThemeDropdown";
 
 const THEME_STORAGE_KEY = "theme";
 
@@ -11,7 +11,7 @@ function Navbar() {
   const {user, setUser} = useAuth(); 
   const [theme, setTheme] = useState(() => {
 
-    // Avoid accessing browser APIs during SSR(server-side rendering). Not required now.
+    // Avoids accessing browser APIs during SSR(server-side rendering). Not required now.
     // if (typeof window === "undefined") return "light";
 
     let savedTheme;
@@ -78,6 +78,7 @@ function Navbar() {
               {theme === "dark" ? <CgSun /> : <CgMoon />}
             </button>
         </div>
+        {/* <ThemeDropdown/> */}
     </nav>
   );
 }

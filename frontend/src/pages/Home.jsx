@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router";
-import Navbar from "../component/Navbar";
+import Navbar from "../components/Navbar";
 import './Home.css';
 import axios from "axios";
 import { useState } from "react";

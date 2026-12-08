@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-import Navbar from '../src/component/Navbar'
+import Navbar from '../src/components/Navbar'
 import { useAuth } from '../src/hooks/authHook'
 
 vi.mock('../src/hooks/authHook', () => ({
