@@ -9,12 +9,15 @@
       //Apply the saved or system theme before React loads to prevent a flash of the wrong theme.
       (() => {
         let savedTheme = null;
+        
         try {
           savedTheme = localStorage.getItem("theme");
         } catch {}
+        
         const theme = savedTheme === "light" || savedTheme === "dark"
           ? savedTheme
           : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
       })();

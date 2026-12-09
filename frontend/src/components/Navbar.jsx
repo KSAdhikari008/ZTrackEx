@@ -1,46 +1,12 @@
 import { useAuth } from "../hooks/authHook";
 import { logout } from "../services/authService";
-import { CgMoon, CgProfile, CgSun } from "react-icons/cg";
-import { useEffect, useState } from "react";
-// import { ThemeDropdown } from "./ThemeDropdown";
+import { CgProfile } from "react-icons/cg";
+import { ThemeDropdown } from "./ThemeDropdown";
 
-const THEME_STORAGE_KEY = "theme";
 
 function Navbar() {
  
   const {user, setUser} = useAuth(); 
-  const [theme, setTheme] = useState(() => {
-
-    // Avoids accessing browser APIs during SSR(server-side rendering). Not required now.
-    // if (typeof window === "undefined") return "light";
-
-    let savedTheme;
-    try {
-      savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    } catch {
-      savedTheme = undefined;
-    }
-    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
-
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  });
-
-  useEffect(() => {
-    const isDark = theme === "dark";
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Theme still applies for the current session if storage is unavailable.
-    }
-  }, [theme]);
-
-  function themeToggle(){
-    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
-  }
 
    async function handleLogout() {
     try {
@@ -67,7 +33,7 @@ function Navbar() {
             >
               <CgProfile />
             </button>
-            <button
+            {/* <button
               type="button"
               onClick={themeToggle}
               className="theme-hover transition-colors text-2xl"
@@ -76,9 +42,9 @@ function Navbar() {
               title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             >
               {theme === "dark" ? <CgSun /> : <CgMoon />}
-            </button>
+            </button> */}
+            <ThemeDropdown/>
         </div>
-        {/* <ThemeDropdown/> */}
     </nav>
   );
 }
