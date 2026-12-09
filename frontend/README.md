@@ -35,14 +35,14 @@ Current source organization:
 | Location | Responsibility |
 | --- | --- |
 | `src/pages/` | Route-level screens: home/dashboard, login, registration, expenses, budgets, and error pages |
-| `src/component/` | Shared UI components, currently including the navigation bar |
-| `src/context/` | Shared authentication state and its provider |
-| `src/hooks/` | Reusable access to shared state, currently `useAuth` |
+| `src/components/` | Shared UI components, including the navigation bar and theme selector |
+| `src/context/` | Shared authentication and theme state with their providers |
+| `src/hooks/` | Reusable access to shared state through `useAuth` and `useTheme` |
 | `src/services/` | Shared Axios client and authentication API calls |
 | `src/utils/` | Route guard and small shared helpers, such as currency formatting |
 | `tests/` | Frontend component tests |
 
-Authentication is the only shared application state currently managed through React context. Page-specific state (loading, errors, and dashboard data) stays in the page that uses it.
+Authentication and theme preferences are shared through React context. Page-specific state (loading, errors, and dashboard data) stays in the page that uses it.
 
 ## Routing and Authentication
 
@@ -80,21 +80,23 @@ The dashboard currently requests the monthly expense total and budget in paralle
 
 ## State and Error Handling
 
-- Authentication state is shared because multiple routes and components need it.
+- Authentication and theme state are shared because multiple routes and components need them.
 - Form loading/errors and dashboard results/errors are local to their pages.
 - Loading, empty/not-set, and error states should be represented explicitly rather than treating a failed request as successful data.
 - Authentication-check failures distinguish an unauthenticated session from a server failure or rate limit; the latter cases lead to the server-error screen.
 - API failures are surfaced to the user. Unexpected/server failures are also logged to the console to aid debugging.
 
-This keeps state scoped to the smallest part of the application that needs it while making session state available across routes.
+This keeps page-specific state local while making session and theme preferences available across routes.
 
 ## Styling and Accessibility
 
 Global styles and the initial design tokens are in `src/index.css`. CSS variables define brand, background, text, border, typography, and radius values; Tailwind theme aliases make selected tokens available as utility classes.
 
-The navigation bar supports light and dark themes. It initializes from the saved theme, falls back to the operating-system preference, applies the theme to the document, and persists the selection under the `theme` local-storage key. The login, registration, and error screens currently use their own dark visual treatment.
+`ThemeProvider` in `src/context/ThemeProvider.jsx` wraps the application in `src/main.jsx`, so theme changes apply on every route, including login and registration. It initializes from the `theme` local-storage key when an explicit `light` or `dark` choice exists; otherwise, it uses the operating-system preference. The inline script in `index.html` applies that initial choice before React loads to reduce flashes of the wrong theme.
 
-Forms use explicit labels associated with their inputs. Interactive icon buttons have accessible labels, the theme toggle exposes its pressed state, and dashboard status/error content uses live or alert semantics where appropriate.
+When the selected mode is `system`, the provider listens for operating-system color-scheme changes and updates the document theme. Choosing `light` or `dark` persists that override; choosing `system` removes it. The theme selector is a labelled dropdown in the navigation bar, with the active choice indicated by a check icon.
+
+Forms use explicit labels associated with their inputs. Interactive icon buttons have accessible labels, and dashboard status/error content uses live or alert semantics where appropriate.
 
 ## Development and Verification
 
@@ -119,6 +121,6 @@ Available scripts:
 
 ## Current Implementation Status
 
-The implemented flows include route-level authentication, session restoration, protected routing, theme switching, and the initial dashboard requests for monthly spending and budget.
+The implemented flows include route-level authentication, session restoration, protected routing, app-wide theme switching with system preference updates, and the initial dashboard requests for monthly spending and budget.
 
 The expenses and budgets pages are currently placeholders. Several dashboard sections (including category breakdowns and recent transactions) still display static sample content rather than data from the API. These are known implementation gaps, not completed features.

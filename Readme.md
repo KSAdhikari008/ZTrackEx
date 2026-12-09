@@ -8,8 +8,8 @@ TrackEx is a full-stack personal finance application that helps users record exp
 
 ### Recent updates
 
-- Added a light/dark theme toggle with saved preference persistence and system-theme fallback.
-- Applied the saved theme before React loads to prevent a flash of the wrong theme.
+- Added a Light/Dark/System theme selector with saved explicit preferences and live system-preference updates across routes.
+- Applied the saved or system theme before React loads to prevent a flash of the wrong theme.
 - Improved authentication initialization and protected-route behavior.
 - Added retry handling for server errors and rate-limit responses.
 - Added a dedicated `429` rate-limit view and a `404` not-found page.
@@ -35,8 +35,8 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 - View the current month's spending total
 - Create, view, update, and delete monthly and category budgets through the API
 - Account deletion
-- Light/dark theme toggle with local preference persistence and system-theme fallback
-- Dedicated server-error and rate-limit pages with retry support
+- Light/dark/system theme selector with local preference persistence and device theme updates
+- server-error and rate-limit pages with retry support
 
 ### In progress
 
@@ -78,7 +78,7 @@ TrackEx uses a client-server architecture. A React application communicates with
 
 The three main application layers are:
 
-- **Frontend:** React 19 and Vite provide the user interface, React Router manages navigation, Context API manages authentication state, and Axios communicates with the API.
+- **Frontend:** React 19 and Vite provide the user interface, React Router manages navigation, Context API manages authentication and theme state, and Axios communicates with the API.
 - **Backend:** Express 5 exposes REST routes, middleware handles authentication and validation, and controllers implement application behavior.
 - **Persistence:** Mongoose defines data models and MongoDB stores users, expenses, and budgets.
 
@@ -91,15 +91,18 @@ flowchart LR
         React["React 19 + Vite"]
         Router["React Router"]
         AuthState["AuthProvider + Context API"]
+        ThemeState["ThemeProvider + Context API"]
         Protected["ProtectedRoute"]
         Axios["Centralized Axios client"]
         Pages["Home / Login / Register<br/>Expenses / Budgets"]
 
         Browser --> React
         React --> Router
+        React --> ThemeState
         Router --> AuthState
         Router --> Protected
         Router --> Pages
+        ThemeState --> Pages
         AuthState --> Axios
         Protected --> Axios
         Pages --> Axios
@@ -151,6 +154,7 @@ flowchart LR
 - **React 19 and Vite:** Render the application and provide the development and build toolchain.
 - **React Router:** Handles public, protected, and error routes.
 - **AuthProvider and Context API:** Load the current session, expose authentication state, and provide a reusable session-validation function.
+- **ThemeProvider and Context API:** Keep theme preference available across all routes and update the document when the system color preference changes.
 - **ProtectedRoute:** Fails closed by allowing only explicitly authenticated users to access protected pages.
 - **Centralized Axios client:** Keeps API base URLs and credentialed requests consistent across services.
 - **Pages and components:** Display authentication, dashboard, expense, budget, and error states.
@@ -183,8 +187,8 @@ flowchart LR
 - **Centralized Axios client:** Keeps API configuration and cookie credentials consistent.
 - **Shared category constants:** Backend constants are the single source of truth for expense categories.
 - **Separation of concerns:** Routes delegate business logic to controllers.
-- **Context API:** Used for authentication state because it fits the application's current scope.
-- **Theme persistence:** A saved theme is applied before React loads and stored locally with a system-theme fallback.
+- **Context API:** Used for authentication and theme state because both are shared across routes and components.
+- **Theme persistence:** Explicit light/dark choices are stored locally; System mode follows operating-system changes. The initial theme is applied before React loads avoiding a flash of the wrong theme.
 
 ### Authentication and Security
 
@@ -218,9 +222,9 @@ ZTrackEx/
 |   `-- package.json
 |-- frontend/
 |   |-- src/
-|   |   |-- component/     # Shared UI components
-|   |   |-- context/       # Authentication context
-|   |   |-- hooks/         # Application hooks
+|   |   |-- components/    # Shared UI components
+|   |   |-- context/       # Authentication and theme contexts/providers
+|   |   |-- hooks/         # Application hooks, including useAuth and useTheme
 |   |   |-- pages/         # Auth, dashboard, expenses, budgets, and error pages
 |   |   |-- services/      # Axios API client and auth requests
 |   |   `-- utils/         # Protected routes and shared utilities
@@ -453,7 +457,7 @@ Vite prints the local application URL, normally `http://localhost:5173`.
 TrackEx uses Vitest for both frontend and backend tests.
 
 - **Backend tests** cover authentication middleware, request validators, and expense controllers.
-- **Frontend tests** cover the navbar theme, navigation components, and server/rate-limit error UI behavior.
+- **Frontend tests** cover system-theme updates, navigation components, and server/rate-limit error UI behavior.
 
 Run the tests from the `backend` or `frontend` directory:
 
@@ -472,7 +476,7 @@ npm test
 - [x] Deploy frontend and backend
 - [x] Implement account deletion
 - [x] Implement monthly and category budget APIs
-- [x] Add persisted light/dark themes and dedicated error pages
+- [x] Add persisted Light/Dark/System themes with system-preference updates and dedicated error pages
 - [ ] Build the expense list interface
 - [ ] Build add and edit expense forms
 - [ ] Build the monthly and category budget interface
