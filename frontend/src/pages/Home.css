@@ -14,7 +14,7 @@
     grid-area: rcnt-exp;
 }
 
-main{
+.home-main{
     display: grid;
     grid-template-areas: 
     "mon-exp mon-exp mon-exp mon-exp "
