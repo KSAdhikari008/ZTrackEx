@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router";
 import { FaArrowLeft } from "react-icons/fa";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../hooks/authHook";
 
 function ServerError() {
@@ -10,19 +10,29 @@ function ServerError() {
   const isRateLimited = user.status === "rate limited";
 
   async function handleRetry() {
-    
-    setRetrying(true);
-    try {
+  setRetrying(true);
+  try {
+    const status = await checkAuth();
+    if (status === "authenticated") {
+      navigate("/", { replace: true });
+    } else if (status === "unauthenticated") {
+      navigate("/login", { replace: true });
+    } 
+  } finally {
+    setRetrying(false);
+  }
+}
+
+  useEffect(() => {
+    async function retryAuthOnLoad() {
       const status = await checkAuth();
       if (status === "authenticated") {
         navigate("/", { replace: true });
-      } else if (status === "unauthenticated") {
-        navigate("/login", { replace: true });
       }
-    } finally {
-      setRetrying(false);
     }
-  }
+
+    retryAuthOnLoad();
+  }, [checkAuth, navigate]);
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-black px-4 text-white">
