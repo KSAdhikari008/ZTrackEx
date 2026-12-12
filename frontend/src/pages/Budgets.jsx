@@ -38,9 +38,11 @@ function Budgets() {
   const [loading, setLoading] = useState(true);
   const [budgetErrors, setBudgetErrors] = useState({});
   const [reloadKey, setReloadKey] = useState(0);
-  const [showBudgetForm, setShowBudgetForm] = useState(false);
+  const [showBudgetForm, setShowBudgetForm] = useState({visible: false, operation: null});
   const [savingBudget, setSavingBudget] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [deletingBudget, setDeletingBudget] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -86,7 +88,7 @@ function Budgets() {
     };
   }, [reloadKey]);
 
-  async function handleSetBudget(event) {
+  async function handleSetBudget(event, operation) {
     event.preventDefault();
     const budget = Number(new FormData(event.currentTarget).get("budget"));
 
@@ -94,14 +96,18 @@ function Budgets() {
       setSaveError("Enter a valid budget greater than or equal to 0.");
       return;
     }
-
     setSavingBudget(true);
     setSaveError("");
-
+    
     try {
-      const response = await api.post("/budgets/", { budget });
-      setMonthlyBudget(response.data.data.budget.limit);
-      setShowBudgetForm(false);
+      if(operation === "add"){
+        const response = await api.post("/budgets/", { budget });
+        setMonthlyBudget(response.data.data.budget.limit);
+      }else if(operation === "edit"){
+        const response = await api.patch("/budgets/", { budget });
+        setMonthlyBudget(response.data.data.budget.limit);
+      }
+      setShowBudgetForm({visible: false, operation: null});
       setBudgetErrors(prev => ({ ...prev, monthlyBudget: undefined }));
     } catch (error) {
       setSaveError(getBudgetErrorMessage(error));
@@ -109,6 +115,21 @@ function Budgets() {
       setSavingBudget(false);
     }
   }
+
+  async function deleteMonthlyBudget() {
+    setDeletingBudget(true);
+    setDeleteError("");
+
+    try{
+      await api.delete("/budgetss/");
+      setReloadKey(prev => prev + 1);
+    }catch(error){
+      setDeleteError(getBudgetErrorMessage(error));
+    } finally {
+      setDeletingBudget(false);
+    }
+  }
+ 
 
   const remaining = monthlyBudget !== null && monthlyTotal !== null
     ? monthlyBudget - monthlyTotal
@@ -130,8 +151,66 @@ function Budgets() {
         <div className="monthly-budget bg-bg-secondary p-8  rounded-md">
           <div className="flex justify-between">
             <h1 className="text-dashboard md:text-dashboard-md">Monthly budget</h1>
-            {/* <button>delete budget</button> */}
+            {!loading && budgetNotSet
+                    ? <span className="text-base">
+                        <button
+                          className="theme-hover text-trackex-theme"
+                          onClick={() => setShowBudgetForm({visible: true, operation: "add"})}
+                        >
+                          Add budget
+                        </button>
+                      </span>
+                    : monthlyBudget !== null &&
+                       <div className="flex gap-3">                        
+                          <button className=" theme-hover " onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>Edit</button>
+                          <button
+                            className=" theme-hover "
+                            onClick={deleteMonthlyBudget}
+                            disabled={deletingBudget}
+                          >
+                            {deletingBudget ? "Deleting..." : "Delete"}
+                          </button>
+                        </div>
+              }
           </div>
+          {deleteError && <div role="alert" className="text-sm text-red-400 flex justify-end "><span>{deleteError}</span></div>}
+          {showBudgetForm.visible && (
+              <form className="flex flex-col gap-2 p-2" onSubmit={(e)=>{handleSetBudget(e, showBudgetForm.operation)}}>
+                <input
+                  id="monthly-budget"
+                  name="budget"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  aria-label="Monthly budget"
+                  defaultValue={showBudgetForm.operation === "edit" ? monthlyBudget : undefined}
+                  className="rounded-md border border-text-primary p-2 text-text-primary"
+                  disabled={savingBudget}
+                  required
+                />
+                {saveError && <span role="alert" className="text-sm text-red-400">{saveError}</span>}
+                <div className="flex gap-2">
+                  <button
+                    type="submit"
+                    className="theme-hover rounded-md bg-trackex-theme px-3 py-2"
+                    disabled={savingBudget}
+                  >
+                    {savingBudget ? "Saving..." : "Save budget"}
+                  </button>
+                  <button
+                    type="button"
+                    className="theme-hover rounded-md px-3 py-2"
+                    onClick={() => {
+                      setShowBudgetForm({visible: false, operation: null});
+                      setSaveError("");
+                    }}
+                    disabled={savingBudget}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
           <div className=" p-5 flex flex-col justify-center gap-1 ">
             <div className=" flex justify-between text-2xl py-5 ">
               <div className="budget-limit flex flex-col">
@@ -141,12 +220,12 @@ function Budgets() {
                   : budgetNotSet
                     ? <span className="text-base">
                         Budget not set.{" "}
-                        <button
+                        {/* <button
                           className="theme-hover text-trackex-theme"
                           onClick={() => setShowBudgetForm(true)}
                         >
                           Add budget
-                        </button>
+                        </button> */}
                       </span>
                     : budgetErrors.monthlyBudget
                       ? <span role="alert" className="text-base">{budgetErrors.monthlyBudget}</span>
@@ -169,42 +248,7 @@ function Budgets() {
                     : <span>{formatCurrency(remaining)}</span>}
               </div>
             </div>
-            {showBudgetForm && (
-              <form className="flex flex-col gap-2" onSubmit={handleSetBudget}>
-                <label htmlFor="monthly-budget" className="text-sm">Monthly budget</label>
-                <input
-                  id="monthly-budget"
-                  name="budget"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  className="rounded-md border border-text-primary p-2 text-text-primary"
-                  disabled={savingBudget}
-                  required
-                />
-                {saveError && <span role="alert" className="text-sm text-red-400">{saveError}</span>}
-                <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    className="theme-hover rounded-md bg-trackex-theme px-3 py-2"
-                    disabled={savingBudget}
-                  >
-                    {savingBudget ? "Saving..." : "Save budget"}
-                  </button>
-                  <button
-                    type="button"
-                    className="theme-hover rounded-md px-3 py-2"
-                    onClick={() => {
-                      setShowBudgetForm(false);
-                      setSaveError("");
-                    }}
-                    disabled={savingBudget}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </form>
-            )}
+            
             {!loading && budgetErrors.general && (
               <div role="alert" className="flex items-center gap-2 text-sm text-red-400">
                 <span>{budgetErrors.general}</span>
