@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">TrackEX</title>
+  <desc id="desc">TrackEX logo with a white wallet, orange analytics bars, and a white and orange wordmark on a dark grey background.</desc>
+  <rect width="512" height="512" rx="32" fill="#24272b"/>
+  <g transform="translate(256 256) scale(1.55) translate(-256 -256)">
+    <!-- Wallet cards -->
+    <path d="M177 155 L282 101 Q294 95 302 108 L321 137 L206 196 Z" fill="#ff8a00"/>
+    <path d="M159 174 L277 117 Q289 111 297 124 L314 151 L192 211 Z" fill="#ff9a13"/>
+
+    <!-- Wallet body -->
+    <path d="M145 184
+             Q145 163 167 163
+             H324
+             Q346 163 346 185
+             V297
+             Q346 321 322 321
+             H165
+             Q145 321 145 300 Z"
+          fill="#ffffff"/>
+
+    <!-- Wallet upper edge -->
+    <path d="M169 164 H323 Q341 164 346 181
+             Q348 190 338 190 H178
+             Q160 190 165 176 Z"
+          fill="#ffffff" stroke="#17191c" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Wallet clasp -->
+    <path d="M329 213 H365 Q380 213 380 228 V255
+             Q380 269 365 269 H329 Q316 269 316 256 V227
+             Q316 213 329 213 Z"
+          fill="#ffffff" stroke="#17191c" stroke-width="7"/>
+    <circle cx="345" cy="241" r="8" fill="#17191c"/>
+
+    <!-- Analytics bars -->
+    <rect x="193" y="280" width="22" height="22" rx="5" fill="#ff8a00"/>
+    <rect x="222" y="260" width="22" height="42" rx="5" fill="#ff8a00"/>
+    <rect x="251" y="238" width="22" height="64" rx="5" fill="#ff8a00"/>
+
+    <!-- Wordmark -->
+    <text x="256" y="398" text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="60" font-weight="700" letter-spacing="-2"><tspan fill="#ffffff">Track</tspan><tspan fill="#ff8a00">EX</tspan></text>
+  </g>
+</svg>
