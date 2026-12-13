@@ -9,6 +9,21 @@ import {
 import api from "../services/api";
 import { formatCurrency } from "../utils/conversion";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../components/ui/alert-dialog"
+import { Button } from "../components/ui/button"
+
+
+
 function getBudgetErrorMessage(error) {
   if (!axios.isAxiosError(error)) {
     return "An unexpected error occurred. Please try again.";
@@ -121,12 +136,13 @@ function Budgets() {
     setDeleteError("");
 
     try{
-      await api.delete("/budgetss/");
+      await api.delete("/budgets/");
       setReloadKey(prev => prev + 1);
     }catch(error){
       setDeleteError(getBudgetErrorMessage(error));
     } finally {
       setDeletingBudget(false);
+      // setDeletePopup(false);
     }
   }
  
@@ -163,17 +179,28 @@ function Budgets() {
                     : monthlyBudget !== null &&
                        <div className="flex gap-3">                        
                           <button className=" theme-hover " onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>Edit</button>
-                          <button
-                            className=" theme-hover "
-                            onClick={deleteMonthlyBudget}
-                            disabled={deletingBudget}
-                          >
-                            {deletingBudget ? "Deleting..." : "Delete"}
-                          </button>
+                          <AlertDialog>
+                            <AlertDialogTrigger
+                              render={<Button variant="default" className={" theme-hover "}>Delete</Button>}
+                            />
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This action cannot be undone. This will permanently delete your
+                                  account and remove your data from our servers.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction   onClick={deleteMonthlyBudget}>{deletingBudget ? "deleting..." : " Delete "}</AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
                         </div>
               }
           </div>
-          {deleteError && <div role="alert" className="text-sm text-red-400 flex justify-end "><span>{deleteError}</span></div>}
+          {deleteError && <div role="alert" className="text-sm text-red-400 flex justify-end "><span>Failed to delete budget</span></div>}
           {showBudgetForm.visible && (
               <form className="flex flex-col gap-2 p-2" onSubmit={(e)=>{handleSetBudget(e, showBudgetForm.operation)}}>
                 <input
@@ -183,6 +210,7 @@ function Budgets() {
                   min="0"
                   step="0.01"
                   aria-label="Monthly budget"
+                  autoFocus
                   defaultValue={showBudgetForm.operation === "edit" ? monthlyBudget : undefined}
                   className="rounded-md border border-text-primary p-2 text-text-primary"
                   disabled={savingBudget}
