@@ -32,9 +32,9 @@ function getDashboardErrorMessage(error) {
 
 function budgetStatus(monthBudget, monthlyTotal){
   const status = monthBudget - monthlyTotal;
-  if(status === 0) return <span className=" text-yellow-500 hover:underline">₹ 0.00</span>;
-  if(status < 0) return <span className=" text-red-700 hover:underline ">- ₹{Math.abs(status).toFixed(2)}</span>;
-  return <span className=" text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
+  if(status === 0) return <span className="amount text-yellow-500 hover:underline">₹ 0.00</span>;
+  if(status < 0) return <span className="amount text-red-700 hover:underline ">- ₹{Math.abs(status).toFixed(2)}</span>;
+  return <span className="amount text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
 }
 
 function Home() {
@@ -142,9 +142,9 @@ function Home() {
         </div>
         <div className="recent-expenses bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Recent transactions</h1>
-          <div className="t1">Whole foods -$54.20</div>
-          <div className="t2">Uber -$25.00</div>
-          <div className="t3">Starbucks -$10.50</div>
+          <div className="amount t1">Whole foods -$54.20</div>
+          <div className="amount t2">Uber -$25.00</div>
+          <div className="amount t3">Starbucks -$10.50</div>
           <Link to='/expenses' >Expenses</Link>
         </div>
       </main>

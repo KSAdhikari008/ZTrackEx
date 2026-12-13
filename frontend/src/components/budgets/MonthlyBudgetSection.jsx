@@ -1,13 +1,13 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import api from "../../services/api";
+import { formatCurrency } from "../../utils/conversion";
 import {
   Progress,
   ProgressLabel,
   ProgressValue,
 } from "../ui/progress"
-import api from "../../services/api";
-import { formatCurrency } from "../../utils/conversion";
-
 import {
   AlertDialog,
   AlertDialogAction,
@@ -141,10 +141,8 @@ function MonthlyBudgetSection() {
       setDeleteError(getBudgetErrorMessage(error));
     } finally {
       setDeletingBudget(false);
-      // setDeletePopup(false);
     }
   }
- 
 
   const remaining = monthlyBudget !== null && monthlyTotal !== null
     ? monthlyBudget - monthlyTotal
@@ -156,6 +154,13 @@ function MonthlyBudgetSection() {
         : monthlyTotal > 0 ? 100 : 0
       : 0;
 
+  const progressIndicatorClassName =
+    progressValue < 50
+      ? "bg-green-500"
+      : progressValue < 80
+        ? "bg-amber-500"
+        : "bg-red-500";
+
     // is true if budget not set/found (404).
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
@@ -165,20 +170,21 @@ function MonthlyBudgetSection() {
         <h1 className="text-dashboard md:text-dashboard-md">Monthly budget</h1>
         {!loading && budgetNotSet
                 ? <span className="text-base">
-                    <button
-                      className="theme-hover text-trackex-theme"
-                      onClick={() => setShowBudgetForm({visible: true, operation: "add"})}
-                    >
+                    <button className="theme-hover text-trackex-theme" onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>
                       Add budget
                     </button>
                   </span>
                 : monthlyBudget !== null &&
                    <div className="flex gap-3">                        
-                      <button className=" theme-hover " onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>Edit</button>
+                      <button className="theme-hover flex items-center gap-2" onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>
+                        <FiEdit2 aria-hidden="true" size={16} />
+                        Edit
+                      </button>
                       <AlertDialog>
-                        <AlertDialogTrigger
-                          render={<Button variant="default" className={" theme-hover "}>Delete</Button>}
-                        />
+                        <AlertDialogTrigger render={<Button variant="default" className={"theme-hover flex items-center gap-2"}>
+                          <FiTrash2 aria-hidden="true" size={16} />
+                          Delete
+                        </Button>}/>
                         <AlertDialogContent>
                           <AlertDialogHeader>
                             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
@@ -188,7 +194,10 @@ function MonthlyBudgetSection() {
                           </AlertDialogHeader>
                           <AlertDialogFooter>
                             <AlertDialogCancel className={"hover:bg-trackex-theme"} >Cancel</AlertDialogCancel>
-                            <AlertDialogAction className={"theme-hover"}  onClick={deleteMonthlyBudget}>{deletingBudget ? "deleting..." : "Delete"}</AlertDialogAction>
+                            <AlertDialogAction className={"theme-hover flex items-center gap-2"}  onClick={deleteMonthlyBudget}>
+                              <FiTrash2 aria-hidden="true" size={16} />
+                              {deletingBudget ? "deleting..." : "Delete"}
+                            </AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>
                       </AlertDialog>
@@ -243,16 +252,10 @@ function MonthlyBudgetSection() {
               : budgetNotSet
                 ? <span className="text-base">
                     Budget not set.{" "}
-                    {/* <button
-                      className="theme-hover text-trackex-theme"
-                      onClick={() => setShowBudgetForm(true)}
-                    >
-                      Add budget
-                    </button> */}
                   </span>
                 : budgetErrors.monthlyBudget
                   ? <span role="alert" className="text-base">{budgetErrors.monthlyBudget}</span>
-                  : <span>{formatCurrency(monthlyBudget)}</span>}
+                  : <span className="amount">{formatCurrency(monthlyBudget)}</span>}
           </div>
           <div className="budget-spent flex flex-col ">
             <span className="text-xs text-amber-600 ">Spent</span>
@@ -260,7 +263,7 @@ function MonthlyBudgetSection() {
               ? <span>Loading...</span>
               : budgetErrors.monthlyTotal
                 ? <span role="alert" className="text-base">{budgetErrors.monthlyTotal}</span>
-                : <span>{formatCurrency(monthlyTotal)}</span>}
+                : <span className="amount">{formatCurrency(monthlyTotal)}</span>}
           </div>
           <div className={`budget-left flex flex-col ${remaining !== null && remaining < 0 ? "text-red-400" : "text-green-300"}`}>
             <span className="text-xs">Remaining</span>
@@ -268,7 +271,7 @@ function MonthlyBudgetSection() {
               ? <span>Loading...</span>
               : budgetErrors.monthlyBudget || budgetErrors.monthlyTotal
                 ? <span className="text-base">Unavailable</span>
-                : <span>{formatCurrency(remaining)}</span>}
+                : <span className="amount">{formatCurrency(remaining)}</span>}
           </div>
         </div>
         
@@ -283,10 +286,13 @@ function MonthlyBudgetSection() {
             </button>
           </div>
         )}
-        {/* The progress is only rendered when both values are available.
- */}
+        {/* The progress is only rendered when both values are available.*/}
         {!loading && monthlyBudget !== null && monthlyTotal !== null && (
-          <Progress value={progressValue} className=" w-full">
+          <Progress
+            value={progressValue}
+            className=" w-full "
+            indicatorClassName={progressIndicatorClassName}
+          >
             <ProgressLabel>Budget used</ProgressLabel>
             <ProgressValue />
           </Progress>
