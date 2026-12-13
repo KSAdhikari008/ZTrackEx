@@ -176,14 +176,12 @@ function MonthlyBudgetSection() {
                   </span>
                 : monthlyBudget !== null &&
                    <div className="flex gap-3">                        
-                      <button className="theme-hover flex items-center gap-2" onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>
+                      <button className="theme-hover flex items-center gap-2 border-2 rounded-md px-4 " onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>
                         <FiEdit2 aria-hidden="true" size={16} />
-                        Edit
                       </button>
                       <AlertDialog>
-                        <AlertDialogTrigger render={<Button variant="default" className={"theme-hover flex items-center gap-2"}>
+                        <AlertDialogTrigger render={<Button variant="default" className={"theme-hover flex items-center gap-2 border-2 "}>
                           <FiTrash2 aria-hidden="true" size={16} />
-                          Delete
                         </Button>}/>
                         <AlertDialogContent>
                           <AlertDialogHeader>
@@ -229,7 +227,7 @@ function MonthlyBudgetSection() {
               >
                 {savingBudget ? "Saving..." : "Save budget"}
               </button>
-              <button
+              <button 
                 type="button"
                 className="theme-hover rounded-md px-3 py-2"
                 onClick={() => {
@@ -243,8 +241,8 @@ function MonthlyBudgetSection() {
             </div>
           </form>
         )}
-      <div className=" p-5 flex flex-col justify-center gap-1 ">
-        <div className=" flex justify-between text-2xl py-5 ">
+      <div className=" p-5 mt-3 flex flex-col justify-center gap-1  bg-bg-card rounded-2xl ">
+        <div className="  flex justify-between md:text-2xl py-5 ">
           <div className="budget-limit flex flex-col">
             <span className="text-xs text-trackex-theme ">Limit</span>
             {loading
