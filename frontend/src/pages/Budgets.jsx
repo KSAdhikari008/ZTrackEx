@@ -187,13 +187,12 @@ function Budgets() {
                               <AlertDialogHeader>
                                 <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  This action cannot be undone. This will permanently delete your
-                                  account and remove your data from our servers.
+                                  This action cannot be undone. This will permanently delete your budget.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction   onClick={deleteMonthlyBudget}>{deletingBudget ? "deleting..." : " Delete "}</AlertDialogAction>
+                                <AlertDialogCancel className={"hover:bg-trackex-theme"} >Cancel</AlertDialogCancel>
+                                <AlertDialogAction className={"theme-hover"}  onClick={deleteMonthlyBudget}>{deletingBudget ? "deleting..." : "Delete"}</AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
