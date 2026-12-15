@@ -141,6 +141,7 @@ function MonthlyBudgetSection() {
       setDeleteError(getBudgetErrorMessage(error));
     } finally {
       setDeletingBudget(false);
+      setShowBudgetForm(false);
     }
   }
 
@@ -165,7 +166,7 @@ function MonthlyBudgetSection() {
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
   return (
-    <section className="monthly-budget bg-bg-secondary p-8  rounded-md">
+    <section className="monthly-budget bg-bg-card p-4 md:p-6  rounded-md">
       <div className="flex justify-between">
         <h1 className="text-dashboard md:text-dashboard-md">Monthly budget</h1>
         {!loading && budgetNotSet

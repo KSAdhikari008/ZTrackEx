@@ -18,10 +18,10 @@ function Navbar() {
   }
  
   return (
-    <nav className=" rounded bg-bg-secondary flex justify-between items-center px-5 py-2 md:flex-1 md:items-start ">
+    <nav className=" rounded bg-bg-secondary shadow-cards flex justify-between items-center px-5 py-2 md:flex-1 md:items-start ">
         <div className="left-section">
-            <p className=" text-sm text-text-secondary">Good Morning</p>
-            <h2 className=" text-md " >{user.username}</h2>
+            <p className=" text-sm text-zinc-800 dark:text-text-muted ">Good Morning</p>
+            <h2 className=" text-md font-semibold " >{user.username}</h2>
         </div>
         <div className="right-section flex gap-4 items-center">
             <button onClick={handleLogout} className=" theme-hover ">Logout</button>
