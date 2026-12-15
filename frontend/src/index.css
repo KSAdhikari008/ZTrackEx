@@ -10,8 +10,8 @@
   --color-secondary: #333333;
   --color-accent: #2563eb;
 
-  --bg-primary: #8ccece;
-  --bg-secondary: rgb(0, 156, 156);
+  --bg-primary: #ffffff;
+  --bg-secondary: #fbf9f9;
   --bg-card: #fff7e3;
 
   --text-primary: #171717;
@@ -19,7 +19,7 @@
   --text-muted: #a3a3a3;
 
   --border-color: #e5e5e5;
-  --border-color-contrast: #7d7b7b;
+  --border-color-contrast: #515151;
 
   /* Typography */
   --font-family: "Inter", sans-serif;
@@ -44,10 +44,10 @@
   --color-accent: #60a5fa;
 
   /* Backgrounds */
-  --bg-primary: #096969;
-  --bg-secondary: #172e2e;
-  --bg-card: #1a4141;
-
+ --bg-primary: black;
+  --bg-secondary: #262626;
+  --bg-card: #37342d;
+  
   /* Text */
   --text-primary: #fafafa;
   --text-secondary: #d4d4d4;

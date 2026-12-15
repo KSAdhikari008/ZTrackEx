@@ -91,7 +91,7 @@ function Login() {
 
   return (
     <div className="container box-border text-text-primary bg-bg-primary min-h-dvh w-full flex flex-col justify-center gap-y-4 p-4 md:flex-row md:gap-10">
-      <div className="brandSection text-trackex-theme flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-border rounded-lg">
+      <div className="brandSection text-trackex-theme flex justify-between items-center md:flex-col font-mono tracking-tight box-border p-2 px-4 font-bold text-3xl border-4 border-border-contrast rounded-lg">
         <div className="brand">TrackEx</div>
         <a
           href="https://github.com/KSAdhikari008/ZTrackEx"
@@ -103,7 +103,7 @@ function Login() {
           <FaGithub className="md:mb-2 text-2xl md:text-3xl" />
         </a>
       </div>
-      <div className="formContainer box-border border-4 border-border  rounded-lg p-5">
+      <div className="formContainer box-border border-4 border-border-contrast  rounded-lg p-5">
         <div className="headings">
           <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
             Your finances, organized.

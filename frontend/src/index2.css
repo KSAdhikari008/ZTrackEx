@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Colors */
+  --color-primary: #f8a50b;
+  --color-secondary: #333333;
+  --color-accent: #2563eb;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #fbf9f9;
+  --bg-card: #fff7e3;
+
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #a3a3a3;
+
+  --border-color: #e5e5e5;
+  --border-color-contrast: #7d7b7b;
+
+  /* Typography */
+  --font-family: "Inter", sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 10%);
+
+  /* Layout */
+  --container-width: 1200px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Colors */
+  --color-primary: #f8a50b;
+  --color-secondary: #ebebeb;
+  --color-accent: #60a5fa;
+
+  /* Backgrounds */
+  --bg-primary: black;
+  --bg-secondary: #262626;
+  --bg-card: #37342d;
+
+  /* Text */
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d4;
+  --text-muted: #9b9b9b;
+
+  /* Borders */
+  --border-color: #52525c;
+  --border-color-contrast: #9f9d9d;
+
+ }
+
+@theme inline{
+    /* Colors */
+    --color-trackex-theme: var(--color-primary);
+    --color-secondary: var(--color-secondary);
+    --color-accent: var(--color-accent);
+
+    /* Backgrounds */
+    --color-bg-primary: var(--bg-primary);
+    --color-bg-secondary: var(--bg-secondary);
+    --color-bg-card: var(--bg-card);
+
+    /* Text */
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+
+    /* Borders */
+    --color-border: var(--border-color);
+    --color-border-contrast: var(--border-color-contrast);
+
+    /* Typography */
+    --text-dashboard: 1.2rem;
+    --text-dashboard-md: 1.4rem;
+    --text-auth: 1rem;
+    --text-auth-md: 1.1rem;
+  
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+
+@layer components{
+    .theme-hover{
+        @apply hover:text-trackex-theme hover:cursor-pointer;
+    }
+}

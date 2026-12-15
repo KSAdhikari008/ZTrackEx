@@ -166,12 +166,12 @@ function MonthlyBudgetSection() {
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
   return (
-    <section className="monthly-budget bg-bg-card p-4 md:p-6  rounded-md">
+    <section className="monthly-budget bg-bg-card p-4 md:p-6 shadow-cards rounded-md">
       <div className="flex justify-between">
         <h1 className="text-dashboard md:text-dashboard-md">Monthly budget</h1>
         {!loading && budgetNotSet
                 ? <span className="text-base">
-                    <button className="theme-hover text-trackex-theme" onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>
+                    <button className="theme-hover text-trackex-theme md:text-dashboard " onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>
                       Add budget
                     </button>
                   </span>
