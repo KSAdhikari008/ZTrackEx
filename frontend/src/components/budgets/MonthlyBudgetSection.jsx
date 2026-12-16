@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import { Wallet } from "lucide-react";
 import api from "../../services/api";
 import { formatCurrency } from "../../utils/conversion";
 import {
@@ -166,34 +167,42 @@ function MonthlyBudgetSection() {
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
   return (
-    <section className="monthly-budget bg-bg-card p-4 md:p-6 shadow-cards rounded-md">
-      <div className="flex justify-between">
-        <h1 className="text-dashboard md:text-dashboard-md">Monthly budget</h1>
-        {!loading && budgetNotSet
-                ? <span className="text-base">
-                    <button className="theme-hover text-trackex-theme md:text-dashboard " onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>
+    <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-4 shadow-cards md:p-6">
+      <div className="flex justify-between gap-2 md:items-center">
+        <div className="flex flex-col gap-1 md:gap-4 md:flex-row ">
+          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight md:gap-3 md:text-2xl">
+            <Wallet aria-hidden="true" className="h-5 w-5  shrink-0 text-trackex-theme md:h-6 md:w-6" />
+            Monthly budget
+          </h1>
+          <div className="whitespace-nowrap self-start md:self-center h-4 text-xs font-medium text-text-secondary md:text-sm/normal">
+            {new Date().toLocaleDateString(undefined, { month: "short", year: "numeric" })}
+          </div>
+        </div>
+          {!loading && budgetNotSet
+                ? <span>
+                    <button className="theme-hover rounded-lg px-3 py-2 text-sm font-medium text-trackex-theme md:text-base" onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>
                       Add budget
                     </button>
                   </span>
                 : monthlyBudget !== null &&
-                   <div className="flex gap-3">                        
-                      <button className="theme-hover flex items-center gap-2 border-2 rounded-md px-4 " onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>
+                   <div className="flex gap-2">
+                      <button className="theme-hover flex h-9 w-9 items-center justify-center rounded-lg border-2 border-border-contrast" onClick={() => setShowBudgetForm({visible: true, operation: "edit"})}>
                         <FiEdit2 aria-hidden="true" size={16} />
                       </button>
                       <AlertDialog>
-                        <AlertDialogTrigger render={<Button variant="default" className={"theme-hover flex items-center gap-2 border-2 "}>
+                        <AlertDialogTrigger render={<Button variant="outline" className={"theme-hover hover:bg-inherit h-9 w-9 rounded-lg border-2 border-border-contrast p-0"}>
                           <FiTrash2 aria-hidden="true" size={16} />
                         </Button>}/>
-                        <AlertDialogContent>
+                        <AlertDialogContent className="border border-border bg-bg-card text-text-primary shadow-cards">
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
+                            <AlertDialogTitle className="text-lg font-semibold text-text-primary">Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription className="text-sm leading-relaxed text-text-secondary">
                               This action cannot be undone. This will permanently delete your budget.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
-                          <AlertDialogFooter>
-                            <AlertDialogCancel className={"hover:bg-trackex-theme"} >Cancel</AlertDialogCancel>
-                            <AlertDialogAction className={"theme-hover flex items-center gap-2"}  onClick={deleteMonthlyBudget}>
+                          <AlertDialogFooter className="border-border bg-bg-secondary">
+                            <AlertDialogCancel className="border-border bg-bg-primary text-text-primary hover:bg-bg-card hover:text-text-primary">Cancel</AlertDialogCancel>
+                            <AlertDialogAction className="flex items-center gap-2 bg-red-600 text-white hover:bg-red-700 hover:text-white" onClick={deleteMonthlyBudget}>
                               <FiTrash2 aria-hidden="true" size={16} />
                               {deletingBudget ? "deleting..." : "Delete"}
                             </AlertDialogAction>
@@ -203,9 +212,9 @@ function MonthlyBudgetSection() {
                     </div>
           }
       </div>
-      {deleteError && <div role="alert" className="text-sm text-red-400 flex justify-end "><span>Failed to delete budget</span></div>}
+      {deleteError && <div role="alert" className="flex justify-end text-xs text-red-600 dark:text-red-400 md:text-sm"><span>Failed to delete budget</span></div>}
       {showBudgetForm.visible && (
-          <form className="flex flex-col gap-2 p-2" onSubmit={(e)=>{handleSetBudget(e, showBudgetForm.operation)}}>
+          <form className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-bg-secondary p-3 md:p-4" onSubmit={(e)=>{handleSetBudget(e, showBudgetForm.operation)}}>
             <input
               id="monthly-budget"
               name="budget"
@@ -215,22 +224,22 @@ function MonthlyBudgetSection() {
               aria-label="Monthly budget"
               autoFocus
               defaultValue={showBudgetForm.operation === "edit" ? monthlyBudget : undefined}
-              className="rounded-md border border-text-primary p-2 text-text-primary"
+              className="w-full rounded-lg border border-border bg-bg-primary px-3 py-2 text-sm text-text-primary outline-none focus:border-trackex-theme md:text-base"
               disabled={savingBudget}
               required
             />
-            {saveError && <span role="alert" className="text-sm text-red-400">{saveError}</span>}
+            {saveError && <span role="alert" className="text-xs text-red-600 dark:text-red-400 md:text-sm">{saveError}</span>}
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="theme-hover rounded-md bg-trackex-theme px-3 py-2"
+                className="cursor-pointer rounded-lg bg-trackex-theme px-4 py-2 text-sm font-medium text-white hover:text-white md:text-base"
                 disabled={savingBudget}
               >
                 {savingBudget ? "Saving..." : "Save budget"}
               </button>
               <button 
                 type="button"
-                className="theme-hover rounded-md px-3 py-2"
+                className="theme-hover rounded-lg border border-border px-4 py-2 text-sm md:text-base"
                 onClick={() => {
                   setShowBudgetForm({visible: false, operation: null});
                   setSaveError("");
@@ -242,40 +251,40 @@ function MonthlyBudgetSection() {
             </div>
           </form>
         )}
-      <div className=" p-5 mt-3 flex flex-col justify-center gap-1  bg-bg-card rounded-2xl ">
-        <div className="  flex justify-between md:text-2xl py-5 ">
-          <div className="budget-limit flex flex-col">
-            <span className="text-xs text-trackex-theme ">Limit</span>
+      <div className="mt-4 flex flex-col gap-4 rounded-xl border border-border bg-bg-secondary p-3 md:mt-5 md:gap-5 md:p-5">
+        <div className="flex justify-between gap-2 md:gap-4">
+          <div className="budget-limit flex min-w-0 flex-1 flex-col">
+            <span className="text-xs font-medium text-trackex-theme md:text-sm">Limit</span>
             {loading
-              ? <span>Loading...</span>
+              ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetNotSet
-                ? <span className="text-base">
+                ? <span className="mt-1 text-xs font-medium md:text-sm">
                     Budget not set.{" "}
                   </span>
                 : budgetErrors.monthlyBudget
-                  ? <span role="alert" className="text-base">{budgetErrors.monthlyBudget}</span>
-                  : <span className="amount">{formatCurrency(monthlyBudget)}</span>}
+                  ? <span role="alert" className="mt-1 text-xs md:text-sm">{budgetErrors.monthlyBudget}</span>
+                  : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(monthlyBudget)}</span>}
           </div>
-          <div className="budget-spent flex flex-col ">
-            <span className="text-xs text-amber-600 ">Spent</span>
+          <div className="budget-spent flex min-w-0 flex-1 flex-col">
+            <span className="text-xs font-medium text-amber-600 md:text-sm">Spent</span>
             {loading
-              ? <span>Loading...</span>
+              ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetErrors.monthlyTotal
-                ? <span role="alert" className="text-base">{budgetErrors.monthlyTotal}</span>
-                : <span className="amount">{formatCurrency(monthlyTotal)}</span>}
+                ? <span role="alert" className="mt-1 text-xs md:text-sm">{budgetErrors.monthlyTotal}</span>
+                : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(monthlyTotal)}</span>}
           </div>
-          <div className={`budget-left flex flex-col ${remaining !== null && remaining < 0 ? "text-red-400" : "text-green-300"}`}>
-            <span className="text-xs">Remaining</span>
+          <div className={`budget-left flex min-w-0 flex-1 flex-col ${remaining !== null && remaining < 0 ? "text-red-600 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}>
+            <span className="text-xs font-medium md:text-sm">Remaining</span>
             {loading
-              ? <span>Loading...</span>
+              ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetErrors.monthlyBudget || budgetErrors.monthlyTotal
-                ? <span className="text-base">Unavailable</span>
-                : <span className="amount">{formatCurrency(remaining)}</span>}
+                ? <span className="mt-1 text-xs font-medium md:text-sm">Unavailable</span>
+                : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(remaining)}</span>}
           </div>
         </div>
         
         {!loading && budgetErrors.general && (
-          <div role="alert" className="flex items-center gap-2 text-sm text-red-400">
+          <div role="alert" className="flex items-center gap-2 text-xs text-red-600 dark:text-red-400 md:text-sm">
             <span>{budgetErrors.general}</span>
             <button
               className="theme-hover text-trackex-theme"
@@ -289,11 +298,11 @@ function MonthlyBudgetSection() {
         {!loading && monthlyBudget !== null && monthlyTotal !== null && (
           <Progress
             value={progressValue}
-            className=" w-full "
+            className="w-full gap-2 md:gap-3"
             indicatorClassName={progressIndicatorClassName}
           >
-            <ProgressLabel>Budget used</ProgressLabel>
-            <ProgressValue />
+            <ProgressLabel className="text-xs font-medium md:text-sm">Budget used</ProgressLabel>
+            <ProgressValue className="text-xs md:text-sm" />
           </Progress>
         )}
       </div>

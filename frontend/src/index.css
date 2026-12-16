@@ -46,7 +46,7 @@
   /* Backgrounds */
  --bg-primary: black;
   --bg-secondary: #262626;
-  --bg-card: #37342d;
+  --bg-card: rgb(71, 71, 71);
   
   /* Text */
   --text-primary: #fafafa;
