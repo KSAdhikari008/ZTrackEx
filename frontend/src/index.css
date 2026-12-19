@@ -44,7 +44,7 @@
   --color-accent: #60a5fa;
 
   /* Backgrounds */
- --bg-primary: black;
+  --bg-primary: black;
   --bg-secondary: #262626;
   --bg-card: rgb(58, 58, 58);
   
@@ -54,7 +54,7 @@
   --text-muted: #9b9b9b;
 
   /* Borders */
-  --border-cards: 2px solid #172e2e;
+  --border-cards: 2px solid #4a4a4a;
   --border-color: #52525c;
   --border-color-contrast: #9f9d9d;
 
