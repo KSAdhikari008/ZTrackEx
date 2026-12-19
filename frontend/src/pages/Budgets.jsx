@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar";
 import MonthlyBudgetSection from "../components/budgets/MonthlyBudgetSection";
-import CategoryBudgetsSection from "../components/budgets/CategoryBudgetsSection";
+import CategoryBudget from "../components/budgets/CategoryBudget";
 import { Wallet } from "lucide-react";
 
 function Budgets() {
@@ -17,7 +17,7 @@ function Budgets() {
         </h1>
         <MonthlyBudgetSection />
         <h2 className=" py-1.5 px-2 text-lg md:text-xl font-semibold tracking-tight ">Category Budgets</h2>
-        <CategoryBudgetsSection />
+        <CategoryBudget />
       </main>
     </div>
   );
