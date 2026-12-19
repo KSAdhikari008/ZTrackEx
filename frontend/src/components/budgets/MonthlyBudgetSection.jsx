@@ -172,7 +172,7 @@ function MonthlyBudgetSection() {
         <div className="flex flex-col gap-1 md:gap-4 md:flex-row ">
           <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight md:gap-3 md:text-2xl">
             <Wallet aria-hidden="true" className="h-5 w-5  shrink-0 text-trackex-theme md:h-6 md:w-6" />
-            Monthly budget
+            Monthly B`udget
           </h1>
           <div className="whitespace-nowrap self-start md:self-center h-4 text-xs font-medium text-text-secondary md:text-sm/normal">
             {new Date().toLocaleDateString(undefined, { month: "short", year: "numeric" })}
@@ -251,10 +251,10 @@ function MonthlyBudgetSection() {
             </div>
           </form>
         )}
-      <div className="mt-4 flex flex-col gap-4 rounded-xl border border-border bg-bg-secondary p-3 md:mt-5 md:gap-5 md:p-5">
-        <div className="flex justify-between gap-2 md:gap-4">
-          <div className="budget-limit flex min-w-0 flex-1 flex-col">
-            <span className="text-xs font-medium text-trackex-theme md:text-sm">Limit</span>
+      <div className="mt-4 flex flex-col p-3 gap-3 md:py-5 rounded-xl border border-border bg-bg-secondary md:mt-5">
+        <div className="flex justify-between items-center gap-2 md:gap-4">
+          <div className="budget-limit flex-1 flex flex-col items-center min-w-0  ">
+            <span className="text-xs font-medium text-trackex-theme md:text-base">Limit</span>
             {loading
               ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetNotSet
@@ -263,23 +263,23 @@ function MonthlyBudgetSection() {
                   </span>
                 : budgetErrors.monthlyBudget
                   ? <span role="alert" className="mt-1 text-xs md:text-sm">{budgetErrors.monthlyBudget}</span>
-                  : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(monthlyBudget)}</span>}
-          </div>
-          <div className="budget-spent flex min-w-0 flex-1 flex-col">
-            <span className="text-xs font-medium text-amber-600 md:text-sm">Spent</span>
+                  : <span className="amount mt-1 text-sm font-semibold md:text-2xl">{formatCurrency(monthlyBudget)}</span>}
+          </div><canvas className="bg-bg-card w-0.5 md:w-1 h-8 md:h-20 rounded-xl"></canvas>
+          <div className="budget-spent flex-1 flex flex-col items-center min-w-0">
+            <span className="text-xs font-medium text-amber-600 md:text-base">Spent</span>
             {loading
               ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetErrors.monthlyTotal
                 ? <span role="alert" className="mt-1 text-xs md:text-sm">{budgetErrors.monthlyTotal}</span>
-                : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(monthlyTotal)}</span>}
-          </div>
-          <div className={`budget-left flex min-w-0 flex-1 flex-col ${remaining !== null && remaining < 0 ? "text-red-600 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}>
-            <span className="text-xs font-medium md:text-sm">Remaining</span>
+                : <span className="amount mt-1 text-sm font-semibold md:text-2xl">{formatCurrency(monthlyTotal)}</span>}
+          </div><canvas className="bg-bg-card w-0.5 md:w-1 h-8 md:h-20 rounded-xl"></canvas>
+          <div className={`budget-left flex-1 flex flex-col items-center min-w-0 ${remaining !== null && remaining < 0 ? "text-red-600 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}>
+            <span className="text-xs font-medium md:text-base">Remaining</span>
             {loading
               ? <span className="mt-1 text-sm font-semibold md:text-xl">Loading...</span>
               : budgetErrors.monthlyBudget || budgetErrors.monthlyTotal
                 ? <span className="mt-1 text-xs font-medium md:text-sm">Unavailable</span>
-                : <span className="amount mt-1 text-sm font-semibold md:text-xl">{formatCurrency(remaining)}</span>}
+                : <span className="amount mt-1 text-sm font-semibold md:text-2xl">{formatCurrency(remaining)}</span>}
           </div>
         </div>
         
@@ -301,8 +301,8 @@ function MonthlyBudgetSection() {
             className="w-full gap-2 md:gap-3"
             indicatorClassName={progressIndicatorClassName}
           >
-            <ProgressLabel className="text-xs font-medium md:text-sm">Budget used</ProgressLabel>
-            <ProgressValue className="text-xs md:text-sm" />
+            <ProgressLabel className="text-xs pl-1 md:pl-3 font-medium md:text-base">Budget used</ProgressLabel>
+            <ProgressValue className="text-xs pr-1 md:pr-3 md:text-base" />
           </Progress>
         )}
       </div>
