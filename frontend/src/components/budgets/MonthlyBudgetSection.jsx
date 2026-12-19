@@ -167,16 +167,13 @@ function MonthlyBudgetSection() {
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
   return (
-    <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-4 shadow-cards md:p-6">
+    <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-4 shadow-cards md:p-4">
       <div className="flex justify-between gap-2 md:items-center">
-        <div className="flex flex-col gap-1 md:gap-4 md:flex-row ">
-          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight md:gap-3 md:text-2xl">
-            <Wallet aria-hidden="true" className="h-5 w-5  shrink-0 text-trackex-theme md:h-6 md:w-6" />
+        <div className=" pl-1.5 md:pl-3 flex flex-col gap-1 md:gap-4 md:flex-row ">
+          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight md:gap-3 md:text-xl">
+            <Wallet aria-hidden="true" className="h-4 w-4  shrink-0 text-trackex-theme md:h-5 md:w-5" />
             Monthly B`udget
-          </h1>
-          <div className="whitespace-nowrap self-start md:self-center h-4 text-xs font-medium text-text-secondary md:text-sm/normal">
-            {new Date().toLocaleDateString(undefined, { month: "short", year: "numeric" })}
-          </div>
+          </h2>
         </div>
           {!loading && budgetNotSet
                 ? <span>
@@ -251,7 +248,7 @@ function MonthlyBudgetSection() {
             </div>
           </form>
         )}
-      <div className="mt-4 flex flex-col p-3 gap-3 md:py-5 rounded-xl border border-border bg-bg-secondary md:mt-5">
+      <div className="mt-2 flex flex-col p-3 gap-3 md:py-5 rounded-xl border border-border bg-bg-secondary md:mt-4">
         <div className="flex justify-between items-center gap-2 md:gap-4">
           <div className="budget-limit flex-1 flex flex-col items-center min-w-0  ">
             <span className="text-xs font-medium text-trackex-theme md:text-base">Limit</span>
