@@ -93,7 +93,7 @@ function Home() {
   return (
     <div className=" flex flex-col gap-2 bg-bg-primary min-h-dvh p-2 text-text-primary md:flex-row  ">
       <Navbar />
-      <main className=" home-main flex-1 md:flex-5  ">
+      <main className=" home-main flex-1 md:flex-5 gap-1.5 gap-x-1 md:gap-2 ">
 
         <div className="monthly-expense shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md "> 
           <h1 className=" text-dashboard md:text-dashboard-md ">Total spent this month</h1>
