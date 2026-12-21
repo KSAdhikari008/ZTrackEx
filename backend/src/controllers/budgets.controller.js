@@ -118,21 +118,12 @@ export const updateMonthlyBudget = async (req, res, next) => {
 
 export const getCategoryBudget = async (req, res, next) => {
 
-    const {category} = matchedData(req);
-
     try {
-        const budget = await Budget.findOne({user: req.user.id, category}).select("limit category user _id").lean();
-
-        if (!budget) {
-            return res.status(404).json({
-                message: `Budget for category ${category} not found`,
-                data: { budget: null }
-            })
-        }
+        const budgets = await Budget.find({user: req.user.id, category: {$ne: null}}).select("limit category user _id").lean();
 
         res.status(200).json({
-            message: `Budget for ${category} retrieved successfully`,
-            data: { budget }
+            message: `Category Budgets retrieved successfully`,
+            data: { budgets }
         })
     } catch (error) {
         console.error("Get category budget error:", error);

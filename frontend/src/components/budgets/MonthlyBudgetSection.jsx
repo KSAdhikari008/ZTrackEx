@@ -169,12 +169,10 @@ function MonthlyBudgetSection() {
   return (
     <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-4 shadow-cards md:p-4">
       <div className="flex justify-between gap-2 md:items-center">
-        <div className=" pl-1.5 md:pl-3 flex flex-col gap-1 md:gap-4 md:flex-row ">
-          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight md:gap-3 md:text-xl">
+          <h2 className=" pl-1.5 md:pl-2.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:gap-3 md:text-xl">
             <Wallet aria-hidden="true" className="h-4 w-4  shrink-0 text-trackex-theme md:h-5 md:w-5" />
             Monthly B`udget
           </h2>
-        </div>
           {!loading && budgetNotSet
                 ? <span>
                     <button className="theme-hover rounded-lg px-3 py-2 text-sm font-medium text-trackex-theme md:text-base" onClick={() => setShowBudgetForm({visible: true, operation: "add"})}>

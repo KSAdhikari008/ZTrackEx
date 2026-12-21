@@ -29,10 +29,25 @@ The Expense API handles expense creation, retrieval, updates, deletion, paginati
 |---|---|---|
 | GET | `/` | Retrieve paginated expenses |
 | GET | `/month` | Retrieve current month's expenses |
+| GET | `/monthlyByCategory` | Retrieve current month's spending totals grouped by category |
 | GET | `/:id` | Retrieve a single expense |
 | POST | `/` | Create an expense |
 | PATCH | `/:id` | Partially update an expense |
 | DELETE | `/:id` | Delete an expense |
+
+`GET /api/expenses/monthlyByCategory` returns a `categoryTotals` array with each category's total spending for the current UTC month. Amounts are returned in rupees. Categories with no expenses are omitted, and no matching expenses returns an empty array.
+
+```json
+{
+  "message": "Monthly expenses by category retrieved successfully",
+  "data": {
+    "categoryTotals": [
+      { "category": "Food", "totalSpent": 125.5 },
+      { "category": "Travel", "totalSpent": 80 }
+    ]
+  }
+}
+```
 
 ### 2. Expense List & Pagination
 

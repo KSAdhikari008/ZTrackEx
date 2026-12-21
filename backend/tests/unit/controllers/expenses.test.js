@@ -1,10 +1,12 @@
 import { describe, test, vi, expect, afterEach } from "vitest";
-import { addExpense, getAllExpenses } from "../../../src/controllers/expenses.controller.js";
+import { addExpense, getAllExpenses, getMonthlyCategoryTotals } from "../../../src/controllers/expenses.controller.js";
 import { Expense } from "../../../src/models/expense.model.js";
 import { addExpenseValidator, getAllExpensesQueryValidator } from "../../../src/middleware/validators/expense.validator.js";
+import mongoose from "mongoose";
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 describe("getAllExpenses", () => {
@@ -372,6 +374,77 @@ describe("getMonthlyExpenses", () => {
   test("one",()=>{
     console.log("one");
   })
+});
+
+describe("getMonthlyCategoryTotals", () => {
+  test("returns monthly totals grouped by category for the authenticated user", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-21T17:00:00.000Z"));
+
+    const userId = "507f1f77bcf86cd799439011";
+    const aggregate = vi.spyOn(Expense, "aggregate").mockResolvedValue([
+      { _id: "Food", total: 12345 },
+      { _id: "Travel", total: 5000 },
+    ]);
+    const req = { user: { id: userId } };
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn(),
+    };
+    const next = vi.fn();
+
+    await getMonthlyCategoryTotals(req, res, next);
+
+    expect(aggregate).toHaveBeenCalledWith([
+      {
+        $match: {
+          user: new mongoose.Types.ObjectId(userId),
+          date: {
+            $gte: new Date("2026-12-01T00:00:00.000Z"),
+            $lt: new Date("2027-01-01T00:00:00.000Z"),
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$category",
+          total: { $sum: "$amount" },
+        },
+      },
+      {
+        $sort: { _id: 1 },
+      },
+    ]);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: "Monthly expenses by category retrieved successfully",
+      data: {
+        categoryTotals: [
+          { category: "Food", totalSpent: 123.45 },
+          { category: "Travel", totalSpent: 50 },
+        ],
+      },
+    });
+    expect(next).not.toHaveBeenCalled();
+  });
+
+  test("returns an empty list when there are no monthly expenses", async () => {
+    vi.spyOn(Expense, "aggregate").mockResolvedValue([]);
+
+    const req = { user: { id: "507f1f77bcf86cd799439011" } };
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn(),
+    };
+
+    await getMonthlyCategoryTotals(req, res, vi.fn());
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: "Monthly expenses by category retrieved successfully",
+      data: { categoryTotals: [] },
+    });
+  });
 });
 
 describe("addExpense", ()=>{

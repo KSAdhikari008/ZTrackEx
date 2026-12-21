@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { setMonthlyBudget } from "../../../src/controllers/budgets.controller.js";
+import { getCategoryBudget, setMonthlyBudget } from "../../../src/controllers/budgets.controller.js";
 import { Budget } from "../../../src/models/budget.model.js";
 import { BudgetValidator } from "../../../src/middleware/validators/budget.validator.js";
 
@@ -37,5 +37,56 @@ describe("setMonthlyBudget", () => {
       data: { budget: null },
     });
     expect(next).not.toHaveBeenCalled();
+  });
+});
+
+describe("getCategoryBudget", () => {
+  test("returns all category budgets for the authenticated user", async () => {
+    const budgets = [
+      { _id: "budget123", category: "Food", limit: 500, user: "user123" },
+      { _id: "budget456", category: "Travel", limit: 300, user: "user123" },
+    ];
+    const lean = vi.fn().mockResolvedValue(budgets);
+    const select = vi.fn().mockReturnValue({ lean });
+    vi.spyOn(Budget, "find").mockReturnValue({ select });
+
+    const req = { user: { id: "user123" } };
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn(),
+    };
+
+    await getCategoryBudget(req, res, vi.fn());
+
+    expect(Budget.find).toHaveBeenCalledWith({
+      user: "user123",
+      category: { $ne: null },
+    });
+    expect(select).toHaveBeenCalledWith("limit category user _id");
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: "Category Budgets retrieved successfully",
+      data: { budgets },
+    });
+  });
+
+  test("returns an empty list when the user has no category budgets", async () => {
+    const lean = vi.fn().mockResolvedValue([]);
+    const select = vi.fn().mockReturnValue({ lean });
+    vi.spyOn(Budget, "find").mockReturnValue({ select });
+
+    const req = { user: { id: "user123" } };
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn(),
+    };
+
+    await getCategoryBudget(req, res, vi.fn());
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: "Category Budgets retrieved successfully",
+      data: { budgets: [] },
+    });
   });
 });

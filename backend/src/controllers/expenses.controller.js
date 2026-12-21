@@ -131,6 +131,48 @@ export const getMonthlyTotal = async (req, res, next) => {
     
 }
 
+export const getMonthlyCategoryTotals = async (req, res, next) => {
+
+    try {
+        const now = new Date();
+        const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+        const startOfNextMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+        const query = {
+            user: new mongoose.Types.ObjectId(req.user.id),
+            date: { $gte: startOfMonth, $lt: startOfNextMonth },
+        };
+
+        const result = await Expense.aggregate([
+            {
+                $match: query
+            },
+            {
+                $group: {
+                    _id: "$category",
+                    total: { $sum: "$amount" }
+                }
+            },
+            {
+                $sort: { _id: 1 }
+            }
+        ]);
+
+        res.status(200).json({
+            message: "Monthly expenses by category retrieved successfully",
+            data: {
+                categoryTotals: result.map(({_id, total}) => ({
+                    category: _id,
+                    totalSpent: total / 100
+                }))
+            }
+        });
+    } catch (err) {
+        console.error("Get monthly category totals error:", err);
+        next(err);
+    }
+
+}
+
 export const getExpenseById = async (req, res, next) => {
     try {
       const { id: expenseId } = matchedData(req);
