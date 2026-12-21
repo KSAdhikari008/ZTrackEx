@@ -1,10 +1,39 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { validationResult } from "express-validator";
 import { getCategoryBudget, setMonthlyBudget } from "../../../src/controllers/budgets.controller.js";
 import { Budget } from "../../../src/models/budget.model.js";
 import { BudgetValidator } from "../../../src/middleware/validators/budget.validator.js";
+import { MAX_BUDGET } from "../../../src/constants/budget.js";
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("maximum budget limit", () => {
+  test("accepts a budget at the maximum and rejects a larger budget", async () => {
+    const atMaximumReq = { body: { budget: String(MAX_BUDGET) } };
+    const overMaximumReq = { body: { budget: String(MAX_BUDGET + 0.01) } };
+
+    for (const validator of BudgetValidator) {
+      await validator.run(atMaximumReq);
+      await validator.run(overMaximumReq);
+    }
+
+    expect(validationResult(atMaximumReq).isEmpty()).toBe(true);
+    expect(validationResult(overMaximumReq).isEmpty()).toBe(false);
+  });
+
+  test("rejects values above the maximum at the model layer", async () => {
+    const budget = new Budget({
+      limit: MAX_BUDGET + 0.01,
+      category: "Food",
+      user: "507f1f77bcf86cd799439011",
+    });
+
+    await expect(budget.validate()).rejects.toMatchObject({
+      errors: { limit: expect.anything() },
+    });
+  });
 });
 
 describe("setMonthlyBudget", () => {

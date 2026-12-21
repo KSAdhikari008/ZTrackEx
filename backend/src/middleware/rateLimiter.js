@@ -32,7 +32,7 @@ export const deleteUserLimiter = rateLimit({
 
 export const globalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 100,
+    limit: process.env.NODE_ENV === "development" ? 1000 : 300,
     message: {
         message: "Too many requests. Please try again later."
     },

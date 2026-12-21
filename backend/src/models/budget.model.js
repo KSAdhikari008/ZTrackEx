@@ -1,12 +1,14 @@
 import mongoose from "mongoose";
 import { category } from "../constants/category.js";
+import { MAX_BUDGET } from "../constants/budget.js";
 
 
 const budgetSchema = new mongoose.Schema({
     limit: {
         type: Number,
         required: true,
-        min: 0
+        min: 0,
+        max: MAX_BUDGET
     },
     category: {
         type: String,

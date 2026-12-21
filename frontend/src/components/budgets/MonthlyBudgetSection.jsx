@@ -4,6 +4,7 @@ import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { Wallet } from "lucide-react";
 import api from "../../services/api";
 import { formatCurrency } from "../../utils/conversion";
+import { MAX_BUDGET } from "../../../../backend/src/constants/budget.js";
 import {
   Progress,
   ProgressLabel,
@@ -105,10 +106,11 @@ function MonthlyBudgetSection() {
 
   async function handleSetBudget(event, operation) {
     event.preventDefault();
-    const budget = Number(new FormData(event.currentTarget).get("budget"));
+    const rawBudget = new FormData(event.currentTarget).get("budget");
+    const budget = typeof rawBudget === "string" && rawBudget.trim() !== "" ? Number(rawBudget) : NaN;
 
-    if (!Number.isFinite(budget) || budget < 0) {
-      setSaveError("Enter a valid budget greater than or equal to 0.");
+    if (!Number.isFinite(budget) || budget < 0 || budget > MAX_BUDGET) {
+      setSaveError(`Enter a budget between ${formatCurrency(0)} and ${formatCurrency(MAX_BUDGET)}.`);
       return;
     }
     setSavingBudget(true);
@@ -215,6 +217,7 @@ function MonthlyBudgetSection() {
               name="budget"
               type="number"
               min="0"
+              max={MAX_BUDGET}
               step="0.01"
               aria-label="Monthly budget"
               autoFocus

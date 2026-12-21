@@ -1,11 +1,12 @@
 import { body } from "express-validator";
 import { category } from "../../constants/category.js";
+import { MAX_BUDGET } from "../../constants/budget.js";
 
 
 export const BudgetValidator = [
     body('budget')
         .notEmpty().withMessage('Budget is required').bail()
-        .isFloat({ gte: 0 }).withMessage('Budget must be greater than or equal to 0').bail()
+        .isFloat({ min: 0, max: MAX_BUDGET }).withMessage(`Budget must be between 0 and ${MAX_BUDGET}`).bail()
         .customSanitizer(value => Math.round(Number(value) * 100) / 100)
 ]
 
