@@ -48,7 +48,7 @@ function CategoryBudget({
         : "bg-red-500";
 
   return (
-    <article className="category-budget flex flex-col gap-3 rounded-xl border border-border bg-bg-card p-4 shadow-cards">
+    <article className="category-budget flex flex-col gap-2 rounded-xl border border-border bg-bg-card p-3 shadow-cards">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-base font-semibold tracking-tight md:text-lg">{budget.category}</h3>
         <div className="flex gap-2">
@@ -105,19 +105,20 @@ function CategoryBudget({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-bg-secondary p-3 md:p-4">
-        <div className="grid grid-cols-3 gap-2">
-          <div className="flex min-w-0 flex-col items-center">
+      { !isEditing &&
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-bg-secondary p-3 md:p-4 md:py-5">
+        <div className="flex justify-between items-center gap-2 md:gap-4">
+          <div className="flex-1 flex flex-col items-center min-w-0">
             <span className="text-xs font-medium text-trackex-theme md:text-sm">Limit</span>
             <span className="amount mt-1 text-sm font-semibold md:text-lg">{formatCurrency(budget.limit)}</span>
-          </div>
-          <div className="flex min-w-0 flex-col items-center">
+          </div><canvas className="bg-bg-card w-0.5 md:w-1 h-6 md:h-15 rounded-lg"></canvas>
+          <div className="flex-1 flex flex-col items-center min-w-0">
             <span className="text-xs font-medium text-amber-600 md:text-sm">Spent</span>
             {spendingUnavailable
               ? <span className="mt-1 text-xs font-medium md:text-sm">Unavailable</span>
               : <span className="amount mt-1 text-sm font-semibold md:text-lg">{formatCurrency(spent)}</span>}
-          </div>
-          <div className={`flex min-w-0 flex-col items-center ${isOverBudget ? "text-red-600 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}>
+          </div><canvas className="bg-bg-card w-0.5 md:w-1 h-6 md:h-15 rounded-lg"></canvas>
+          <div className={`flex-1 flex flex-col items-center min-w-0 ${isOverBudget ? "text-red-600 dark:text-red-400" : "text-green-700 dark:text-green-400"}`}>
             <span className="text-xs font-medium md:text-sm">Remaining</span>
             {spendingUnavailable
               ? <span className="mt-1 text-xs font-medium md:text-sm">Unavailable</span>
@@ -143,9 +144,9 @@ function CategoryBudget({
           </div>
         )}
       </div>
-
+}
       {isEditing && (
-        <form className="flex flex-col gap-3 rounded-xl border border-border bg-bg-secondary p-3" onSubmit={onSave}>
+        <form className="flex flex-col gap-2 rounded-xl border border-border bg-bg-secondary p-3" onSubmit={onSave}>
           <label htmlFor={`category-budget-${budget.category}`} className="text-sm font-medium">
             Budget limit
           </label>
@@ -165,14 +166,14 @@ function CategoryBudget({
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-lg bg-trackex-theme px-4 py-2 text-sm font-medium text-white hover:text-white md:text-base"
+              className="rounded-lg bg-trackex-theme px-3 py-1.5 text-sm font-medium text-white hover:text-white md:text-base"
               disabled={saving}
             >
               {saving ? "Saving..." : "Save budget"}
             </button>
             <button
               type="button"
-              className="theme-hover rounded-lg border border-border px-4 py-2 text-sm md:text-base"
+              className="theme-hover rounded-lg border border-border px-3 py-1.5 text-sm md:text-base"
               onClick={onCancelEdit}
               disabled={saving}
             >

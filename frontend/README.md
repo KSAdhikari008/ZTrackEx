@@ -9,6 +9,7 @@ This README records the frontend's current design, implementation structure, and
 - [Routing and authentication](#routing-and-authentication)
 - [Forms and validation](#forms-and-validation)
 - [API and data loading](#api-and-data-loading)
+- [Dashboard and budget page](#dashboard-and-budget-page)
 - [State and error handling](#state-and-error-handling)
 - [Styling and accessibility](#styling-and-accessibility)
 - [Development and verification](#development-and-verification)
@@ -16,7 +17,7 @@ This README records the frontend's current design, implementation structure, and
 
 ## Product and Design Direction
 
-TrackEx is a personal-expense tracker. The frontend is being built around a dashboard and focused pages for authentication, expenses, and budgets. The current visual direction uses a warm amber/orange brand accent, neutral surfaces, and compact responsive layouts.
+TrackEx is a personal-expense tracker. The frontend is organized around a dashboard and focused pages for authentication, expenses, and budgets. The Budgets page supports monthly and category budget management, while the expenses page and several dashboard sections are still in progress. The current visual direction uses a warm amber/orange brand accent, neutral surfaces, and compact responsive layouts.
 
 The interface uses a mobile-friendly layout that expands for wider screens. Tailwind utility classes handle most component styling; page-specific layout rules live alongside the page when needed (for example, the dashboard grid in `src/pages/Home.css`).
 
@@ -35,7 +36,7 @@ Current source organization:
 | Location | Responsibility |
 | --- | --- |
 | `src/pages/` | Route-level screens: home/dashboard, login, registration, expenses, budgets, and error pages |
-| `src/components/` | Shared UI components, including the navigation bar and theme selector |
+| `src/components/` | Shared UI, including navigation, theme selection, budget sections/cards, and reusable UI primitives |
 | `src/context/` | Shared authentication and theme state with their providers |
 | `src/hooks/` | Reusable access to shared state through `useAuth` and `useTheme` |
 | `src/services/` | Shared Axios client and authentication API calls |
@@ -50,6 +51,8 @@ Routes are declared in `src/App.jsx`:
 
 - `/login` and `/register` are public authentication pages.
 - `/`, `/expenses`, and `/budgets` are inside the protected-route group.
+- `/budgets` renders the monthly and category budget management sections.
+- `/expenses` is currently a placeholder page.
 - `/serverError` displays a retryable server/rate-limit screen.
 - Any unmatched URL displays the not-found page.
 
@@ -67,6 +70,8 @@ Basic input constraints use native HTML attributes (`required`, `minLength`, and
 
 There is no React Hook Form dependency in the current implementation. Controlled inputs or a form library would make sense if forms gain live validation, dependent fields, or other behavior that needs to update as the user types.
 
+The monthly and category budget forms also read submitted values with `FormData`. They validate the entered amount as a finite number within the configured budget range before sending it. Category budgets additionally require a selected category. These frontend checks provide quick feedback; backend validation remains authoritative.
+
 ## API and Data Loading
 
 `src/services/api.js` creates the shared Axios client. It selects its base URL from Vite environment variables:
@@ -76,14 +81,27 @@ There is no React Hook Form dependency in the current implementation. Controlled
 
 The client also enables credentialed requests. Authentication endpoint functions are kept in `src/services/authService.js` (`register`, `login`, `logout`, and `authMe`) instead of embedding those endpoint details in the forms.
 
-The dashboard currently requests the monthly expense total and budget in parallel. It uses `Promise.allSettled` so one failed request does not prevent the other result from being shown. Errors are translated into user-facing messages, with network, authorization, rate-limit, timeout, and server failures distinguished where applicable.
+### Dashboard and budget page
+
+The dashboard requests `GET /expenses/monthlyTotal` and `GET /budgets/` in parallel. It uses `Promise.allSettled` so one failed request does not prevent the other result from being shown. The monthly total and remaining monthly budget are live; the month-over-month comparison, top category, category breakdown, and recent transactions are still static sample content.
+
+The `/budgets` page is composed of `MonthlyBudgetSection` and `CategoryBudgetSection`:
+
+- The monthly section loads the monthly expense total and monthly budget independently. Users can add, edit, and delete their monthly budget. When both values are available, the section shows the amount remaining and a progress indicator.
+- The category section loads `GET /budgets/category` and `GET /expenses/monthlyByCategory` in parallel. It lists category budgets alongside spending for the current month, and supports adding, editing, and deleting a category budget. Each card shows budget usage and an over-budget warning when applicable.
+- Category budget create and update requests send `{ category, budget }` to `/budgets/category`. Delete requests send the category in the request body. The GET endpoint returns all category budgets for the authenticated user; it does not take a category query parameter.
+- Monthly spending totals are provided by `/expenses/monthlyByCategory`. If spending data is unavailable, category cards show it as unavailable rather than presenting a failed request as zero spending.
+
+Both budget sections represent loading and request errors in the UI and can reload data after relevant actions. Category budget responses are checked before being used so malformed server data is surfaced as an error.
 
 ## State and Error Handling
 
 - Authentication and theme state are shared because multiple routes and components need them.
 - Form loading/errors and dashboard results/errors are local to their pages.
+- Monthly and category budget data, edit state, and operation errors are local to their respective budget sections.
 - Loading, empty/not-set, and error states should be represented explicitly rather than treating a failed request as successful data.
 - Authentication-check failures distinguish an unauthenticated session from a server failure or rate limit; the latter cases lead to the server-error screen.
+- Budget data requests are handled independently where possible, allowing available data to render when another request fails.
 - API failures are surfaced to the user. Unexpected/server failures are also logged to the console to aid debugging.
 
 This keeps page-specific state local while making session and theme preferences available across routes.
@@ -96,7 +114,7 @@ Global styles and the initial design tokens are in `src/index.css`. CSS variable
 
 When the selected mode is `system`, the provider listens for operating-system color-scheme changes and updates the document theme. Choosing `light` or `dark` persists that override; choosing `system` removes it. The theme selector is a labelled dropdown in the navigation bar, with the active choice indicated by a check icon.
 
-Forms use explicit labels associated with their inputs. Interactive icon buttons have accessible labels, and dashboard status/error content uses live or alert semantics where appropriate.
+Forms use explicit labels associated with their inputs. Interactive icon buttons have accessible labels, and dashboard/budget status and error content uses live or alert semantics where appropriate. Budget progress indicators include labels, and delete actions use confirmation dialogs.
 
 ## Development and Verification
 
@@ -107,7 +125,15 @@ npm install
 npm run dev
 ```
 
-Set the API URL environment variables used by `src/services/api.js` in a local Vite environment file before connecting to the backend. Do not put credentials or other secrets in frontend environment variables; values prefixed with `VITE_` are included in browser code.
+Set the API URL environment variables used by `src/services/api.js` in a local Vite environment file before connecting to the backend. For local development, the values typically look like:
+
+```env
+VITE_ENV=development
+VITE_API_URL=http://localhost:5000/api
+VITE_API_URL_PROD=https://your-production-api.example/api
+```
+
+Do not put credentials or other secrets in frontend environment variables; values prefixed with `VITE_` are included in browser code.
 
 Available scripts:
 
@@ -121,6 +147,10 @@ Available scripts:
 
 ## Current Implementation Status
 
-The implemented flows include route-level authentication, session restoration, protected routing, app-wide theme switching with system preference updates, and the initial dashboard requests for monthly spending and budget.
+Implemented flows include route-level authentication, session restoration, protected routing, app-wide theme switching with system preference updates, live dashboard monthly spending and budget values, and a budget page for monthly/category budget management with current-month spending progress.
 
-The expenses and budgets pages are currently placeholders. Several dashboard sections (including category breakdowns and recent transactions) still display static sample content rather than data from the API. These are known implementation gaps, not completed features.
+The expenses page is still a placeholder. On the dashboard, the month-over-month comparison, top category, category breakdown, and recent transactions still display static sample content rather than API data. These are known implementation gaps, not completed features.
+
+Frontend tests cover theme behavior, navigation, server/rate-limit error UI, and category budget flows including adding, updating, deleting, spending display, and overspending.
+
+**README last updated:** 2026-12-24

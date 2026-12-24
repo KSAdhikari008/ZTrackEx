@@ -200,7 +200,6 @@ function CategoryBudgetSection() {
   const availableCategories = category.filter(category =>
     !budgets?.some(budget => budget.category === category)
   );
-  console.log(availableCategories);
 
   return (
     <section className="category-budget-section flex w-full flex-col gap-3">

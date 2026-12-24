@@ -4,7 +4,7 @@ TrackEx is a full-stack personal finance application that helps users record exp
 
 **[Live Demo](https://z-track-ex.vercel.app)** · **[GitHub Repository](https://github.com/KSAdhikari008/ZTrackEx)**
 
-> **Project status:** Actively under development. Authentication, expense CRUD, and monthly/category budget APIs are implemented. The dashboard shows live monthly spending and budget data, but its remaining summary cards still use placeholder values. Expense and budget interfaces are not finished yet.
+> **Project status:** Actively under development. Authentication, expense CRUD, and monthly/category budget APIs are implemented. The Budgets page supports monthly and category budget management, including spending progress and over-budget indicators. The dashboard's remaining summary cards and the expense management interface are still unfinished.
 
 ### Recent updates
 
@@ -14,6 +14,8 @@ TrackEx is a full-stack personal finance application that helps users record exp
 - Added retry handling for server errors and rate-limit responses.
 - Added a dedicated `429` rate-limit view and a `404` not-found page.
 - Added `/budgets` and `/serverError` frontend routes.
+- Implemented monthly and category budget management on the Budgets page, including create, update, and delete actions.
+- Added monthly spending totals by category for category budget progress and over-budget indicators.
 
 ## Screenshots
 
@@ -34,6 +36,8 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 - Paginate expense lists and filter expenses by day or month
 - View the current month's spending total
 - Create, view, update, and delete monthly and category budgets through the API
+- Manage monthly and category budgets from the Budgets page, with spending progress and over-budget indicators
+- View monthly spending by category alongside category budgets
 - Account deletion
 - Light/dark/system theme selector with local preference persistence and device theme updates
 - server-error and rate-limit pages with retry support
@@ -41,13 +45,12 @@ Additional desktop and mobile layouts are available in [`UI_Layout`](UI_Layout/)
 ### In progress
 
 - The dashboard displays a live monthly total; the other summary cards use placeholder values.
-- The budget API is implemented, but the budget management interface is not finished.
+- The expense list and add/edit forms are not finished.
 - Username and password update handlers are unfinished.
 
 ### Planned
 
 - Expense list and add/edit forms
-- Budget management UI, with usage and exceeded-budget indicators
 - Dashboard aggregation APIs and live data for the remaining cards
 - Spending-by-category and spending-over-time charts
 - Recent expense activity and advanced filtering
@@ -291,6 +294,7 @@ All routes are mounted under `/api`.
 | `GET` | `/api/expenses` | Get paginated expenses with optional date filtering |
 | `GET` | `/api/expenses/month` | Get the current month's expenses |
 | `GET` | `/api/expenses/monthlyTotal` | Get the current month's spending total |
+| `GET` | `/api/expenses/monthlyByCategory` | Get the current month's spending totals grouped by category |
 | `GET` | `/api/expenses/:id` | Get one expense |
 | `POST` | `/api/expenses` | Create an expense |
 | `PATCH` | `/api/expenses/:id` | Update an expense |
@@ -304,7 +308,7 @@ All routes are mounted under `/api`.
 | `POST` | `/api/budgets` | Create a monthly budget |
 | `PATCH` | `/api/budgets` | Update a monthly budget |
 | `DELETE` | `/api/budgets` | Delete a monthly budget |
-| `GET` | `/api/budgets/category?category=Food` | Get a category budget |
+| `GET` | `/api/budgets/category` | Get all category budgets for the authenticated user |
 | `POST` | `/api/budgets/category` | Create a category budget |
 | `PATCH` | `/api/budgets/category` | Update a category budget |
 | `DELETE` | `/api/budgets/category?category=Food` | Delete a category budget |
@@ -356,7 +360,7 @@ Response shape for `GET /api/expenses?page=1&limit=20` (`amount` is returned in 
 | `/register` | Public | Implemented |
 | `/` | Protected | Partial: monthly spending and budget data are live; other cards use placeholder values |
 | `/expenses` | Protected | Placeholder |
-| `/budgets` | Protected | Placeholder |
+| `/budgets` | Protected | Implemented: manage monthly and category budgets |
 | `/serverError` | Public | Implemented |
 | `*` | Public | Implemented `404` not-found page |
 
@@ -457,7 +461,7 @@ Vite prints the local application URL, normally `http://localhost:5173`.
 TrackEx uses Vitest for both frontend and backend tests.
 
 - **Backend tests** cover authentication middleware, request validators, and expense controllers.
-- **Frontend tests** cover system-theme updates, navigation components, and server/rate-limit error UI behavior.
+- **Frontend tests** cover system-theme updates, navigation components, server/rate-limit error UI behavior, and category budget management.
 
 Run the tests from the `backend` or `frontend` directory:
 
@@ -476,10 +480,11 @@ npm test
 - [x] Deploy frontend and backend
 - [x] Implement account deletion
 - [x] Implement monthly and category budget APIs
+- [x] Build monthly and category budget management interfaces
+- [x] Add monthly spending totals by category
 - [x] Add persisted Light/Dark/System themes with system-preference updates and dedicated error pages
 - [ ] Build the expense list interface
 - [ ] Build add and edit expense forms
-- [ ] Build the monthly and category budget interface
 - [ ] Implement dashboard aggregation APIs and connect the remaining cards to live data
 - [ ] Add spending charts
 - [ ] Implement username and password updates
@@ -498,3 +503,5 @@ TrackEx is a learning-focused MERN project, and contributions are welcome.
 ## License
 
 License information has not been added yet.
+
+**README last updated:** 2026-12-24

@@ -169,7 +169,7 @@ function MonthlyBudgetSection() {
     const budgetNotSet = budgetErrors.monthlyBudget === "Couldn't fetch the requested information.";
 
   return (
-    <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-4 shadow-cards md:p-4">
+    <section className="monthly-budget w-full rounded-xl border border-border bg-bg-card p-3 shadow-cards md:p-4">
       <div className="flex justify-between gap-2 md:items-center">
           <h2 className=" pl-1.5 md:pl-2.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:gap-3 md:text-xl">
             <Wallet aria-hidden="true" className="h-4 w-4  shrink-0 text-trackex-theme md:h-5 md:w-5" />
