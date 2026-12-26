@@ -6,11 +6,13 @@ import { BudgetValidator, CategoryValidator } from "../middleware/validators/bud
 
 const router = express.Router();
 
+// Monthly budget routes
 router.get("/",authenticate, getMonthlyBudget);
 router.post("/",authenticate , BudgetValidator, validate, setMonthlyBudget);
 router.delete("/",authenticate, deleteMonthlyBudget);
 router.patch("/",authenticate, BudgetValidator, validate, updateMonthlyBudget);
 
+// Category budget routes
 router.get("/category",authenticate, getCategoryBudget);
 router.post("/category",authenticate , CategoryValidator, BudgetValidator, validate, setCategoryBudget);
 router.delete("/category",authenticate, CategoryValidator, validate,  deleteCategoryBudget);

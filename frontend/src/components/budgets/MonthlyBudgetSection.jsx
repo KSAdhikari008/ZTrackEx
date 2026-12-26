@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
-import { Wallet } from "lucide-react";
+import { TriangleAlert, Wallet } from "lucide-react";
 import api from "../../services/api";
 import { formatCurrency } from "../../utils/conversion";
 import { MAX_BUDGET } from "../../../../backend/src/constants/budget.js";
@@ -151,6 +151,12 @@ function MonthlyBudgetSection() {
   const remaining = monthlyBudget !== null && monthlyTotal !== null
     ? monthlyBudget - monthlyTotal
     : null;
+  const isOverBudget = !loading
+    && !budgetErrors.monthlyBudget
+    && !budgetErrors.monthlyTotal
+    && monthlyBudget !== null
+    && monthlyTotal !== null
+    && monthlyTotal > monthlyBudget;
 
   const progressValue = monthlyBudget !== null && monthlyTotal !== null
       ? monthlyBudget > 0
@@ -302,6 +308,12 @@ function MonthlyBudgetSection() {
             <ProgressLabel className="text-xs pl-1 md:pl-3 font-medium md:text-base">Budget used</ProgressLabel>
             <ProgressValue className="text-xs pr-1 md:pr-3 md:text-base" />
           </Progress>
+        )}
+        {isOverBudget && (
+          <div role="alert" className="flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400">
+            <TriangleAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>Over budget by {formatCurrency(monthlyTotal - monthlyBudget)}</span>
+          </div>
         )}
       </div>
     </section>

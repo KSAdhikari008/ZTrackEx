@@ -5,7 +5,6 @@ import authRouter from "./routes/auth.routes.js";
 import expensesRouter from "./routes/expenses.routes.js";
 import budgetsRouter from "./routes/budgets.routes.js";
 import dashboardsRouter from "./routes/dashboards.routes.js";
-import categoriesRouter from "./routes/categories.routes.js";
 import usersRouter from "./routes/users.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { globalLimiter } from "./middleware/rateLimiter.js";
@@ -31,7 +30,6 @@ app.use("/api/auth", authRouter);
 app.use("/api/expenses", expensesRouter);
 app.use("/api/budgets", budgetsRouter);
 app.use("/api/dashboards", dashboardsRouter);
-app.use("/api/categories", categoriesRouter);
 app.use("/api/users", usersRouter);
 
 // 404 handler for undefined routes
