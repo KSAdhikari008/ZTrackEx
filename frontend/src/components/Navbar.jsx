@@ -19,7 +19,7 @@ function Navbar() {
   }
  
   return (
-    <nav className=" rounded bg-bg-secondary shadow-cards flex justify-between items-center px-5 py-2 md:flex-1 md:items-start ">
+    <nav className="  bg-nav-background shadow-cards flex justify-between items-center px-5 py-2 md:flex-1 md:items-start ">
         <div className="left-section">
             <p className=" text-sm text-zinc-800 dark:text-text-muted ">Good Morning</p>
             <h2 className=" text-md font-semibold " >

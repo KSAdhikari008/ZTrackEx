@@ -264,6 +264,8 @@ ZTrackEx/
 
 A budget record supports either a monthly total or a category-specific limit. Monthly and category budget CRUD APIs are implemented; the budget management UI is not yet complete.
 
+The sum of category limits is allowed to exceed the monthly limit. The monthly budget acts as a rough spending target, while category budgets help users monitor specific spending habits.
+
 | Field | Description |
 |---|---|
 | `limit` | Budget limit |
