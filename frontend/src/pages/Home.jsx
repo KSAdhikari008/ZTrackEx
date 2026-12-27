@@ -97,9 +97,9 @@ function Home() {
       </div>
       <main className=" home-main p-1 flex-1 md:flex-1 md:min-w-0 gap-1.5  md:gap-2 ">
 
-        <div className="monthly-expense shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md "> 
+        <div className="monthly-expense p-3 md:p-4 shadow-cards border-cards bg-bg-card flex flex-col justify-center gap-1 rounded-md "> 
           <h1 className=" text-dashboard md:text-dashboard-md ">Total spent this month</h1>
-          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
             <div className="amount text-2xl " aria-live="polite">
               {loading
                 ? "Loading..."
@@ -111,35 +111,37 @@ function Home() {
           </div>
         </div>
         
-        <div className="budget-left shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
+        <div className="budget-left shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
-          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
             <div className="amount">
-              {
-              loading 
-                ? "loading..."
-                : dashboardError?.monthlyBudget
-                  ? (dashboardError.monthlyBudget === "Couldn't fetch the requested information." )
-                      ? <span>
-                          Budget not set.{" "}<button className=" theme-hover text-trackex-theme" onClick={() => navigate("/budgets")}>Add budget</button>
-                        </span>
-                      : dashboardError.monthlyBudget 
-                  : monthlyBudget && 
-                    <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
-                      {budgetStatus(monthlyBudget, monthlyTotal)}
-                    </button>
-              }
+            {
+            loading 
+              ? "loading..."
+              : dashboardError?.monthlyBudget
+                ? (dashboardError.monthlyBudget === "Couldn't fetch the requested information." )
+                    ? <span>
+                        Budget not set.{" "}<button className=" theme-hover text-trackex-theme" onClick={() => navigate("/budgets")}>Add budget</button>
+                      </span>
+                    : dashboardError.monthlyBudget 
+                : monthlyBudget && 
+                  <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
+                    {budgetStatus(monthlyBudget, monthlyTotal)}
+                  </button>
+            }
             </div>
           </div>
         </div>
         
-        <div className="top-category shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
+        <div className="top-category shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
-          <div className="rounded-md border border-border bg-bg-secondary p-3">Food</div>
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
+            <div className="">Food</div>
+          </div>
         </div>
-      <div className="category-spending shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
+      <div className="category-spending shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
-          <div className="rounded-md border border-border bg-bg-secondary p-3">
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
             <div className="progress-bar">
               <span>Food</span>
               <span>Transport</span>
@@ -148,9 +150,9 @@ function Home() {
             </div>
           </div>
         </div>
-        <div className="recent-expenses shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
+        <div className="recent-expenses shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Recent transactions</h1>
-          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
             <div className="amount t1">Whole foods -$54.20</div>
             <div className="amount t2">Uber -$25.00</div>
             <div className="amount t3">Starbucks -$10.50</div>

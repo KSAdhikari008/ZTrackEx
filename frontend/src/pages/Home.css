@@ -12,10 +12,13 @@
 }
 .recent-expenses{
     grid-area: rcnt-exp;
+    justify-content: start;
 }
 
 .home-main{
     display: grid;
+    align-content: start;
+    grid-template-rows: repeat(7, auto) minmax(0, 1fr) ;
     grid-template-areas: 
     "mon-exp mon-exp mon-exp mon-exp "
     "mon-exp mon-exp mon-exp mon-exp "
@@ -24,10 +27,6 @@
     "bgt-lft bgt-lft tp-cat tp-cat "
     "cat-spnd cat-spnd cat-spnd cat-spnd "
     "cat-spnd cat-spnd cat-spnd cat-spnd "
-    "rcnt-exp rcnt-exp  rcnt-exp rcnt-exp "
-    "rcnt-exp rcnt-exp  rcnt-exp rcnt-exp "
-    "rcnt-exp rcnt-exp  rcnt-exp rcnt-exp "
-    "rcnt-exp rcnt-exp  rcnt-exp rcnt-exp "
     "rcnt-exp rcnt-exp  rcnt-exp rcnt-exp "
     ;
     /* gap: 5px; */
