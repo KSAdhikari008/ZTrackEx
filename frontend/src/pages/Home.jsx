@@ -92,60 +92,73 @@ function Home() {
 
   return (
     <div className=" flex flex-col gap-2 bg-bg-primary min-h-dvh  text-text-primary md:flex-row  ">
-      <Navbar />
-      <main className=" home-main p-1 flex-1 md:flex-5 gap-1.5  md:gap-2 ">
+      <div className="contents md:block md:w-1/6 md:min-w-57 md:shrink-0">
+        <Navbar />
+      </div>
+      <main className=" home-main p-1 flex-1 md:flex-1 md:min-w-0 gap-1.5  md:gap-2 ">
 
         <div className="monthly-expense shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md "> 
           <h1 className=" text-dashboard md:text-dashboard-md ">Total spent this month</h1>
-          <div className="amount text-2xl " aria-live="polite">
-            {loading
-              ? "Loading..."
-              : dashboardError?.monthlyTotal
-                ? <span role="alert">{dashboardError.monthlyTotal}</span>
-                : formatCurrency(monthlyTotal)}
-          </div> 
-          <div className="vs-lastMonth text-base text-amber-600 "> +12% from last month</div>
+          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+            <div className="amount text-2xl " aria-live="polite">
+              {loading
+                ? "Loading..."
+                : dashboardError?.monthlyTotal
+                  ? <span role="alert">{dashboardError.monthlyTotal}</span>
+                  : formatCurrency(monthlyTotal)}
+            </div> 
+            <div className="vs-lastMonth text-base text-amber-600 "> +12% from last month</div>
+          </div>
         </div>
         
         <div className="budget-left shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
-          <div className="amount">
-            {
-            loading 
-              ? "loading..."
-              : dashboardError?.monthlyBudget
-                ? (dashboardError.monthlyBudget === "Couldn't fetch the requested information." )
-                    ? <span>
-                        Budget not set.{" "}<button className=" theme-hover text-trackex-theme" onClick={() => navigate("/budgets")}>Add budget</button>
-                      </span>
-                    : dashboardError.monthlyBudget 
-                : monthlyBudget && 
-                  <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
-                    {budgetStatus(monthlyBudget, monthlyTotal)}
-                  </button>
-            }
+          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+            <div className="amount">
+              {
+              loading 
+                ? "loading..."
+                : dashboardError?.monthlyBudget
+                  ? (dashboardError.monthlyBudget === "Couldn't fetch the requested information." )
+                      ? <span>
+                          Budget not set.{" "}<button className=" theme-hover text-trackex-theme" onClick={() => navigate("/budgets")}>Add budget</button>
+                        </span>
+                      : dashboardError.monthlyBudget 
+                  : monthlyBudget && 
+                    <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
+                      {budgetStatus(monthlyBudget, monthlyTotal)}
+                    </button>
+              }
             </div>
+          </div>
         </div>
         
         <div className="top-category shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
-          <div className="">Food</div>
+          <div className="rounded-md border border-border bg-bg-secondary p-3">Food</div>
         </div>
-      <div className="category-spending shadow-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
+      <div className="category-spending shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
-          <div className="progress-bar">
-            <span>Food</span>
-            <span>Transport</span>
-            <span>Bills</span>
-            <span>Others</span>
+          <div className="rounded-md border border-border bg-bg-secondary p-3">
+            <div className="progress-bar">
+              <span>Food</span>
+              <span>Transport</span>
+              <span>Bills</span>
+              <span>Others</span>
+            </div>
           </div>
         </div>
         <div className="recent-expenses shadow-cards border-cards bg-bg-card px-5 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Recent transactions</h1>
-          <div className="amount t1">Whole foods -$54.20</div>
-          <div className="amount t2">Uber -$25.00</div>
-          <div className="amount t3">Starbucks -$10.50</div>
-          <Link to='/expenses' >Expenses</Link>
+          <div className="flex flex-col gap-1 rounded-md border border-border bg-bg-secondary p-3">
+            <div className="amount t1">Whole foods -$54.20</div>
+            <div className="amount t2">Uber -$25.00</div>
+            <div className="amount t3">Starbucks -$10.50</div>
+            <div className="amount t1">Whole foods -$54.20</div>
+            <div className="amount t2">Uber -$25.00</div>
+            <div className="amount t3">Starbucks -$10.50</div>
+            <Link to='/expenses' >Expenses</Link>
+          </div>
         </div>
       </main>
     </div>

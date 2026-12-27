@@ -87,7 +87,7 @@ function Navbar() {
   }
  
   return (
-    <nav className={`sticky top-0 z-20 bg-nav-background shadow-cards flex justify-between items-center px-5 py-2 transition-transform duration-200 ease-out md:static md:flex-1 md:items-start md:transform-none ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
+    <nav className={`sticky top-0 z-20 bg-nav-background shadow-cards flex justify-between items-center px-5 py-2 transition-transform duration-200 ease-out md:fixed md:left-0 md:top-0 md:h-dvh md:w-1/6 md:min-w-57 md:items-start md:transform-none ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
         <div className="left-section">
             <p className=" text-sm text-zinc-800 dark:text-text-muted ">Good Morning</p>
             <h2 className=" text-md font-semibold " >
