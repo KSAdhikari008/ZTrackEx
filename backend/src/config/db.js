@@ -10,4 +10,3 @@ export default async function connectDB() {
     console.log("DB connection successful:",connectionInstance.connection.host);
 }
 
-// Error handling is done in server.js
