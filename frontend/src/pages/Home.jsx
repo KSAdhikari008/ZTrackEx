@@ -45,7 +45,6 @@ function Home() {
   const [dashboardError, setDashboardErrors] = useState({});
   const [topCategory, setTopCategory] = useState(null);
   const [topCategoryLoading, setTopCategoryLoading] = useState(true);
-  const [topCategoryError, setTopCategoryError] = useState(null);
 
   const navigate = useNavigate();
 
@@ -55,9 +54,10 @@ function Home() {
 
   async function loadDashboard() {
     try {
-      const [monthTotal, monthBudget] = await Promise.allSettled([
+      const [monthTotal, monthBudget, monthlyCategoryTotals] = await Promise.allSettled([
         api.get("/expenses/monthlyTotal"),
-        api.get("/budgets/")
+        api.get("/budgets/"),
+        api.get("/expenses/monthlyByCategory")
       ]);
       
       if (!cancelled) {
@@ -73,6 +73,23 @@ function Home() {
         }else{
           setDashboardErrors(prev => ({...prev, monthlyBudget: getDashboardErrorMessage(monthBudget.reason)}));
         }
+
+        if(monthlyCategoryTotals.status === "fulfilled"){
+          const categoryTotals = monthlyCategoryTotals.value.data?.data?.categoryTotals;
+          if (!Array.isArray(categoryTotals) || categoryTotals.some(item =>
+            !item || typeof item.category !== "string" || typeof item.totalSpent !== "number" || !Number.isFinite(item.totalSpent)
+          )) {
+            console.error("Unexpected monthly category totals response:", monthlyCategoryTotals.value.data);
+            setDashboardErrors(prev => ({...prev, topCategory: "Category spending data is unavailable."}));
+          } else {
+            const highestCategory = categoryTotals.reduce((highest, current) =>
+              current.totalSpent > highest.totalSpent ? current : highest, categoryTotals[0] ?? null
+            );
+            setTopCategory(highestCategory);
+          }
+        }else{
+          setDashboardErrors(prev => ({...prev, topCategory: getDashboardErrorMessage(monthlyCategoryTotals.reason)}));
+        }
       }
     } catch (error) {
       if (!cancelled){
@@ -80,39 +97,14 @@ function Home() {
         setDashboardErrors(prev => ({...prev, general: "Unable to load the dashboard. Please try again."}));
       } 
     } finally {
-      if (!cancelled) setLoading(false);
-    }
-  }
-
-  async function loadTopCategory() {
-    try {
-      const response = await api.get("/expenses/monthlyByCategory");
-      if (cancelled) return;
-
-      const categoryTotals = response.data?.data?.categoryTotals;
-      if (!Array.isArray(categoryTotals) || categoryTotals.some(item =>
-        !item || typeof item.category !== "string" || typeof item.totalSpent !== "number" || !Number.isFinite(item.totalSpent)
-      )) {
-        console.error("Unexpected monthly category totals response:", response.data);
-        setTopCategoryError("Category spending data is unavailable.");
-        return;
-      }
-
-      const highestCategory = categoryTotals.reduce((highest, current) =>
-        current.totalSpent > highest.totalSpent ? current : highest, categoryTotals[0] ?? null
-      );
-      setTopCategory(highestCategory);
-    } catch (error) {
       if (!cancelled) {
-        setTopCategoryError(getDashboardErrorMessage(error));
+        setLoading(false);
+        setTopCategoryLoading(false);
       }
-    } finally {
-      if (!cancelled) setTopCategoryLoading(false);
     }
   }
 
   loadDashboard();
-  loadTopCategory();
 
   return () => {
     // avoids state updatation to an unmounted component.
@@ -170,8 +162,8 @@ function Home() {
             <div className="flex flex-col gap-1" aria-live="polite">
               {topCategoryLoading
                 ? "Loading..."
-                : topCategoryError
-                  ? <span role="alert">{topCategoryError}</span>
+                : dashboardError?.topCategory
+                  ? <span role="alert">{dashboardError.topCategory}</span>
                   : topCategory
                     ? <>
                         <span className="font-medium">{topCategory.category}</span>
