@@ -32,9 +32,9 @@ function getDashboardErrorMessage(error) {
 
 function budgetStatus(monthBudget, monthlyTotal){
   const status = monthBudget - monthlyTotal;
-  if(status === 0) return <span className="amount text-yellow-500 hover:underline">₹ 0.00</span>;
-  if(status < 0) return <span className="amount text-red-700 hover:underline ">₹{Math.abs(status).toFixed(2)}</span>;
-  return <span className="amount text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
+  if(status === 0) return <span className="amount text-sl text-yellow-500 hover:underline">₹ 0.00</span>;
+  if(status < 0) return <span className="amount text-xl items-center text-red-700">₹{Math.abs(status).toFixed(2)}<span className="text-sm px-2 leading-tight text-text-secondary">over the budget</span></span>;
+  return <span className="amount text-xl text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
 }
 
 function Home() {
@@ -43,6 +43,9 @@ function Home() {
   const [monthlyBudget, setMonthlyBudget] = useState(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardErrors] = useState({});
+  const [topCategory, setTopCategory] = useState(null);
+  const [topCategoryLoading, setTopCategoryLoading] = useState(true);
+  const [topCategoryError, setTopCategoryError] = useState(null);
 
   const navigate = useNavigate();
 
@@ -81,7 +84,35 @@ function Home() {
     }
   }
 
+  async function loadTopCategory() {
+    try {
+      const response = await api.get("/expenses/monthlyByCategory");
+      if (cancelled) return;
+
+      const categoryTotals = response.data?.data?.categoryTotals;
+      if (!Array.isArray(categoryTotals) || categoryTotals.some(item =>
+        !item || typeof item.category !== "string" || typeof item.totalSpent !== "number" || !Number.isFinite(item.totalSpent)
+      )) {
+        console.error("Unexpected monthly category totals response:", response.data);
+        setTopCategoryError("Category spending data is unavailable.");
+        return;
+      }
+
+      const highestCategory = categoryTotals.reduce((highest, current) =>
+        current.totalSpent > highest.totalSpent ? current : highest, categoryTotals[0] ?? null
+      );
+      setTopCategory(highestCategory);
+    } catch (error) {
+      if (!cancelled) {
+        setTopCategoryError(getDashboardErrorMessage(error));
+      }
+    } finally {
+      if (!cancelled) setTopCategoryLoading(false);
+    }
+  }
+
   loadDashboard();
+  loadTopCategory();
 
   return () => {
     // avoids state updatation to an unmounted component.
@@ -114,7 +145,7 @@ function Home() {
         <div className="budget-left shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
           <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
-            <div className="amount">
+            <button className="amount" onClick={() => navigate("/budgets")}>
             {
             loading 
               ? "loading..."
@@ -125,18 +156,29 @@ function Home() {
                       </span>
                     : dashboardError.monthlyBudget 
                 : monthlyBudget && 
-                  <button className=" hover:cursor-pointer" onClick={() => navigate("/budgets")}>
+                  <div className="p-0 text-left hover:cursor-pointer" >
                     {budgetStatus(monthlyBudget, monthlyTotal)}
-                  </button>
+                  </div>
             }
-            </div>
+            </button>
           </div>
         </div>
         
         <div className="top-category shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
           <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
-            <div className="">Food</div>
+            <div className="flex flex-col gap-1" aria-live="polite">
+              {topCategoryLoading
+                ? "Loading..."
+                : topCategoryError
+                  ? <span role="alert">{topCategoryError}</span>
+                  : topCategory
+                    ? <>
+                        <span className="font-medium">{topCategory.category}</span>
+                        <span className="amount text-xl font-semibold">{formatCurrency(topCategory.totalSpent)}</span>
+                      </>
+                    : <span className="text-sm text-text-secondary">No category spending this month.</span>}
+            </div>
           </div>
         </div>
       <div className="category-spending shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
