@@ -88,7 +88,6 @@ function Home() {
             );
             setTopCategory(highestCategory);
             setCategoryTotals(categoryTotals);
-            console.log(categoryTotals);
           }
         }else{
           setDashboardErrors(prev => ({...prev, category: getDashboardErrorMessage(monthlyCategoryTotals.reason)}));
@@ -188,11 +187,13 @@ function Home() {
                         <div className="progress-bar w-full h-5 bg-amber-300 rounded-xl">
 
                         </div>
-                        <div className="category-percentage p-2 flex flex-wrap gap-3  ">
+                        <div className="category-percentage p-2 flex flex-wrap gap-x-3 ">
                           {
                             getCategoryPercentages(categoryTotals).map( el => (
-                              <div key={el.category}>
-                                {el.category} {el.percentage}
+                              <div key={el.category} className="category-percentage-item flex gap-2 items-center justify-center p-1  ">
+                                <span className={`w-3 h-3 rounded-full ${el.color}`}></span>
+                                <span>{el.category}</span>
+                                <span>{el.percentage}%</span>
                               </div>
                             ))
                           }
