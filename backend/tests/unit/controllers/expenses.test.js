@@ -1,5 +1,5 @@
 import { describe, test, vi, expect, afterEach } from "vitest";
-import { addExpense, getAllExpenses, getMonthlyCategoryTotals } from "../../../src/controllers/expenses.controller.js";
+import { addExpense, getAllExpenses, getMonthlyCategoryTotals, getMonthlyTotal } from "../../../src/controllers/expenses.controller.js";
 import { Expense } from "../../../src/models/expense.model.js";
 import { addExpenseValidator, getAllExpensesQueryValidator } from "../../../src/middleware/validators/expense.validator.js";
 import mongoose from "mongoose";
@@ -376,6 +376,49 @@ describe("getMonthlyExpenses", () => {
   })
 });
 
+describe("getMonthlyTotal", () => {
+  test("sums only positive monthly expenses for the authenticated user", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-21T17:00:00.000Z"));
+
+    const userId = "507f1f77bcf86cd799439011";
+    const aggregate = vi.spyOn(Expense, "aggregate").mockResolvedValue([{ total: 12345 }]);
+    const req = { user: { id: userId } };
+    const res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn(),
+    };
+    const next = vi.fn();
+
+    await getMonthlyTotal(req, res, next);
+
+    expect(aggregate).toHaveBeenCalledWith([
+      {
+        $match: {
+          user: new mongoose.Types.ObjectId(userId),
+          date: {
+            $gte: new Date("2026-12-01T00:00:00.000Z"),
+            $lt: new Date("2027-01-01T00:00:00.000Z"),
+          },
+          amount: { $gt: 0 },
+        },
+      },
+      {
+        $group: {
+          _id: null,
+          total: { $sum: "$amount" },
+        },
+      },
+    ]);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: "Monthly total expenses retrieved successfully",
+      data: { totalExpenses: 123.45 },
+    });
+    expect(next).not.toHaveBeenCalled();
+  });
+});
+
 describe("getMonthlyCategoryTotals", () => {
   test("returns monthly totals grouped by category for the authenticated user", async () => {
     vi.useFakeTimers();
@@ -403,6 +446,7 @@ describe("getMonthlyCategoryTotals", () => {
             $gte: new Date("2026-12-01T00:00:00.000Z"),
             $lt: new Date("2027-01-01T00:00:00.000Z"),
           },
+          amount: { $gt: 0 },
         },
       },
       {

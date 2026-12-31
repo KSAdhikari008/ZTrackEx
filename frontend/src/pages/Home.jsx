@@ -33,8 +33,15 @@ function getDashboardErrorMessage(error) {
 function budgetStatus(monthBudget, monthlyTotal){
   const status = monthBudget - monthlyTotal;
   if(status === 0) return <span className="amount text-sl text-yellow-500 hover:underline">₹ 0.00</span>;
-  if(status < 0) return <span className="amount text-xl items-center text-red-700">₹{Math.abs(status).toFixed(2)}<span className="text-sm px-2 leading-tight text-text-secondary">over the budget</span></span>;
-  return <span className="amount text-xl text-green-500 hover:underline ">₹{status.toFixed(2)}</span>;
+  if(status < 0) return (
+    <div className=" flex  flex-col md:flex-row gap-1 md:gap-3 justify-center md:justify-start md:items-center ">
+    <span className="amount text-2xl text-red-600">
+      {formatCurrency(Math.abs(status))}
+    </span>
+    <span className="text-md leading-tight  text-text-secondary">over the budget</span>
+    </div>
+  )
+  return <span className="amount text-xl text-green-500 hover:underline ">{formatCurrency(status)}</span>;
 }
 
 function Home() {
@@ -136,10 +143,10 @@ function Home() {
           </div>
         </div>
         
-        <div className="budget-left shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
+        <div className="budget-left shadow-cards border-cards p-3 px-4 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Budget left</h1>
-          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
-            <button className="amount" onClick={() => navigate("/budgets")}>
+          <div className="flex flex-col md:justify-center md:items-start  p-3 md:p-4 gap-1 h-full rounded-md bg-bg-secondary ">
+            <div className="amount" onClick={() => navigate("/budgets")}>
             {
             loading 
               ? "loading..."
@@ -150,17 +157,17 @@ function Home() {
                       </span>
                     : dashboardError.monthlyBudget 
                 : monthlyBudget && 
-                  <div className="p-0 text-left hover:cursor-pointer" >
+                  <div className="text-left hover:cursor-pointer" >
                     {budgetStatus(monthlyBudget, monthlyTotal)}
                   </div>
             }
-            </button>
+            </div>
           </div>
         </div>
         
-        <div className="top-category shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
+        <div className="top-category shadow-cards border-cards p-3 px-4 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
-          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
+          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md  bg-bg-secondary ">
             <div className="flex flex-col gap-1" aria-live="polite">
               {categoryLoading
                 ? "Loading..."
@@ -177,17 +184,19 @@ function Home() {
         </div>
       <div className="category-spending shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
-          <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
+          <div className="flex flex-col md:p-4 gap-2 rounded-md ">
             {categoryLoading
                 ? "Loading..."
                 : dashboardError?.category
                   ? <span role="alert">{dashboardError.category}</span>
-                  : categoryTotals
+                  : categoryTotals.length > 0
                     ? <>
-                        <div className="progress-bar w-full h-5 bg-amber-300 rounded-xl">
-
+                        <div className="progress-bar py-2">
+                          <div className=" w-full h-5 bg-amber-300 rounded-xl">
+                            
+                          </div>
                         </div>
-                        <div className="category-percentage p-2 flex flex-wrap gap-x-3 ">
+                        <div className="category-percentage px-2 flex flex-wrap gap-x-3 ">
                           {
                             getCategoryPercentages(categoryTotals).map( el => (
                               <div key={el.category} className="category-percentage-item flex gap-2 items-center justify-center p-1  ">

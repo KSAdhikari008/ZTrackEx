@@ -103,6 +103,7 @@ export const getMonthlyTotal = async (req, res, next) => {
         const query = {
             user: new mongoose.Types.ObjectId(req.user.id),
             date: { $gte: startOfMonth, $lt: startOfNextMonth },
+            amount: { $gt: 0 },
         };
         
         const result = await Expense.aggregate([
@@ -140,6 +141,7 @@ export const getMonthlyCategoryTotals = async (req, res, next) => {
         const query = {
             user: new mongoose.Types.ObjectId(req.user.id),
             date: { $gte: startOfMonth, $lt: startOfNextMonth },
+            amount: { $gt: 0 },
         };
 
         const result = await Expense.aggregate([

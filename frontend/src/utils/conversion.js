@@ -13,6 +13,7 @@ export const formatCurrency = (amount) => {
 
 export const getCategoryPercentages = (categoryTotals)=>{
   
+  categoryTotals.sort((a,b) => b.totalSpent - a.totalSpent);
   const totalSpend = categoryTotals.reduce((acc, curr) =>  acc + curr.totalSpent,0);
   const colorArray = [ 
     {category: "Food", color: "bg-green-500"},
@@ -25,8 +26,8 @@ export const getCategoryPercentages = (categoryTotals)=>{
     {category: "Others", color: "bg-gray-500"}
   ];
   
-  return categoryTotals.map((el) => (
-    {category: el.category, percentage: Math.round((el.totalSpent/totalSpend)*100), color: colorArray.find(c => c.category === el.category)?.color || "bg-gray-500"}
+  return  categoryTotals.map((el) => (
+    {category: el.category, percentage: Math.round(((el.totalSpent/totalSpend)*100)*100)/100, color: colorArray.find(c => c.category === el.category)?.color || "bg-gray-500"}
   ))
 
 }
