@@ -5,7 +5,7 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import api from "../services/api";
-import { formatCurrency } from "../utils/conversion";
+import { formatCurrency, getCategoryPercentages } from "../utils/conversion";
 
 function getDashboardErrorMessage(error) {
   if (!axios.isAxiosError(error)) {
@@ -43,8 +43,9 @@ function Home() {
   const [monthlyBudget, setMonthlyBudget] = useState(null);
   const [loading, setLoading] = useState(true);
   const [dashboardError, setDashboardErrors] = useState({});
+  const [categoryTotals, setCategoryTotals] = useState(null);
   const [topCategory, setTopCategory] = useState(null);
-  const [topCategoryLoading, setTopCategoryLoading] = useState(true);
+  const [categoryLoading, setCategoryLoading] = useState(true);
 
   const navigate = useNavigate();
 
@@ -80,15 +81,17 @@ function Home() {
             !item || typeof item.category !== "string" || typeof item.totalSpent !== "number" || !Number.isFinite(item.totalSpent)
           )) {
             console.error("Unexpected monthly category totals response:", monthlyCategoryTotals.value.data);
-            setDashboardErrors(prev => ({...prev, topCategory: "Category spending data is unavailable."}));
+            setDashboardErrors(prev => ({...prev, category: "Category spending data is unavailable."}));
           } else {
             const highestCategory = categoryTotals.reduce((highest, current) =>
               current.totalSpent > highest.totalSpent ? current : highest, categoryTotals[0] ?? null
             );
             setTopCategory(highestCategory);
+            setCategoryTotals(categoryTotals);
+            console.log(categoryTotals);
           }
         }else{
-          setDashboardErrors(prev => ({...prev, topCategory: getDashboardErrorMessage(monthlyCategoryTotals.reason)}));
+          setDashboardErrors(prev => ({...prev, category: getDashboardErrorMessage(monthlyCategoryTotals.reason)}));
         }
       }
     } catch (error) {
@@ -99,7 +102,7 @@ function Home() {
     } finally {
       if (!cancelled) {
         setLoading(false);
-        setTopCategoryLoading(false);
+        setCategoryLoading(false);
       }
     }
   }
@@ -160,10 +163,10 @@ function Home() {
           <h1 className=" text-dashboard md:text-dashboard-md ">Top category</h1>
           <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
             <div className="flex flex-col gap-1" aria-live="polite">
-              {topCategoryLoading
+              {categoryLoading
                 ? "Loading..."
-                : dashboardError?.topCategory
-                  ? <span role="alert">{dashboardError.topCategory}</span>
+                : dashboardError?.category
+                  ? <span role="alert">{dashboardError.category}</span>
                   : topCategory
                     ? <>
                         <span className="font-medium">{topCategory.category}</span>
@@ -176,12 +179,26 @@ function Home() {
       <div className="category-spending shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">
           <h1 className=" text-dashboard md:text-dashboard-md">Spending by category</h1>
           <div className="flex flex-col p-3 md:p-4 gap-1 rounded-md border border-border bg-bg-secondary ">
-            <div className="progress-bar">
-              <span>Food</span>
-              <span>Transport</span>
-              <span>Bills</span>
-              <span>Others</span>
-            </div>
+            {categoryLoading
+                ? "Loading..."
+                : dashboardError?.category
+                  ? <span role="alert">{dashboardError.category}</span>
+                  : categoryTotals
+                    ? <>
+                        <div className="progress-bar w-full h-5 bg-amber-300 rounded-xl">
+
+                        </div>
+                        <div className="category-percentage p-2 flex flex-wrap gap-3  ">
+                          {
+                            getCategoryPercentages(categoryTotals).map( el => (
+                              <div key={el.category}>
+                                {el.category} {el.percentage}
+                              </div>
+                            ))
+                          }
+                        </div>
+                      </>
+                    : <span className="text-sm text-text-secondary">No category spending this month.</span>}
           </div>
         </div>
         <div className="recent-expenses shadow-cards border-cards bg-bg-card p-3 md:p-4 flex flex-col justify-center gap-1 rounded-md ">

@@ -10,3 +10,13 @@ export const formatCurrency = (amount) => {
     maximumFractionDigits: 2,
   }).format(amount);
 };
+
+export const getCategoryPercentages = (categoryTotals)=>{
+  
+  const totalSpend = categoryTotals.reduce((acc, curr) =>  acc + curr.totalSpent,0);
+
+  return categoryTotals.map(el => (
+    {category: el.category, percentage: Math.round((el.totalSpent/totalSpend)*100)}
+  ))
+
+}
